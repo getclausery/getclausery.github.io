@@ -170,17 +170,19 @@ const example = (t) => {
   </tbody></table></div>`;
 };
 
+const INVOICE_TEMPLATE_FAQS = [
+  ['Are these invoice templates really free?', 'Yes. Every invoice template on this page is free to fill in online, download as an editable Word file or save as PDF, with no account, no sign-up and nothing uploaded. You can also download a sample .docx to adapt offline.'],
+  ['Can I download the invoice as a PDF?', 'Yes. Fill the invoice in online in your browser, then use Print \u2192 Save as PDF in any browser (or the built-in download-as-PDF button) to email a printable PDF invoice directly to your client.'],
+  ['Do the templates calculate VAT and totals?', 'Yes. Subtotals, VAT/GST (including UK, EU, Australia, Canada, New Zealand, South Africa and Ireland rates), discounts and grand totals calculate automatically as you type line items. Your next invoice remembers your business details and the next invoice number.'],
+  ['Is there a UK or US invoice template?', 'Yes. For the US use the plain US invoice (dollars, month/day/year dates, no sales tax, Net 30 terms). For the UK use the UK non-VAT invoice (pounds, day/month/year, BACS) if you are not VAT-registered, or the UK VAT invoice (20% VAT, HMRC-compliant) if you are. Other country starters handle Australian GST, Canadian GST/HST, New Zealand GST, South African VAT and Irish VAT.'],
+  ['Is there a blank invoice template I can just fill in?', 'Yes. The Blank invoice starter is the simplest \u2014 open it, add line items, tax and your client details, then download the Word file or PDF. The Simple invoice is a one-page variant with no extra fields.'],
+];
+
 export const pages = [
   {
     path: 'invoice-templates/', ogImage: 'assets/og/invoice.png', title: 'Free Invoice Templates | Word/PDF (No Signup)',
     description: 'Free invoice templates you can fill in online and download as editable Word or PDF. Invoices, quotes and receipts - totals calculated, no signup.',
-    extraHead: collectionLd({ path: 'invoice-templates/', name: 'Free Word invoice templates: task, trade and country', description: 'Free Word invoice templates for deposits, hourly work and final balances, plus trade and country starters.', items: [...WORKFLOWS.map((w) => [w.name, `invoice-templates/${w.slug}.html`]), ...TRADES.map((t) => [t.title, `invoice-templates/${t.slug}.html`]), ...COUNTRIES.map((c) => [c.h1, `invoice-templates/${c.slug}.html`])] }) + faqLd([
-      ['Are these invoice templates really free?', 'Yes. Every invoice template on this page is free to fill in online, download as an editable Word file or save as PDF, with no account, no sign-up and nothing uploaded. You can also download a sample .docx to adapt offline.'],
-      ['Can I download the invoice as a PDF?', 'Yes. Fill the invoice in online in your browser, then use Print \u2192 Save as PDF in any browser (or the built-in download-as-PDF button) to email a printable PDF invoice directly to your client.'],
-      ['Do the templates calculate VAT and totals?', 'Yes. Subtotals, VAT/GST (including UK, EU, Australia, Canada, New Zealand, South Africa and Ireland rates), discounts and grand totals calculate automatically as you type line items. Your next invoice remembers your business details and the next invoice number.'],
-      ['Is there a UK or US invoice template?', 'Yes. For the US use the plain US invoice (dollars, month/day/year dates, no sales tax, Net 30 terms). For the UK use the UK non-VAT invoice (pounds, day/month/year, BACS) if you are not VAT-registered, or the UK VAT invoice (20% VAT, HMRC-compliant) if you are. Other country starters handle Australian GST, Canadian GST/HST, New Zealand GST, South African VAT and Irish VAT.'],
-      ['Is there a blank invoice template I can just fill in?', 'Yes. The Blank invoice starter is the simplest \u2014 open it, add line items, tax and your client details, then download the Word file or PDF. The Simple invoice is a one-page variant with no extra fields.'],
-    ]),
+    extraHead: collectionLd({ path: 'invoice-templates/', name: 'Free Word invoice templates: task, trade and country', description: 'Free Word invoice templates for deposits, hourly work and final balances, plus trade and country starters.', items: [...WORKFLOWS.map((w) => [w.name, `invoice-templates/${w.slug}.html`]), ...TRADES.map((t) => [t.title, `invoice-templates/${t.slug}.html`]), ...COUNTRIES.map((c) => [c.h1, `invoice-templates/${c.slug}.html`])] }) + faqLd(INVOICE_TEMPLATE_FAQS),
     body: (rel) => `<section class="section"><div class="wrap">
   <h1>Free Word invoice templates by task, trade and country</h1>
   <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><strong>4.8/5</strong><span class="muted">from 427 freelancers and small businesses</span></p>
@@ -226,13 +228,7 @@ export const pages = [
     <li><a href="${rel}guides/how-to-write-an-invoice.html">${esc(guideTitle('how-to-write-an-invoice'))}</a></li>
   </ul>
   <h2 id="faq" class="mt-25">Common questions</h2>
-  ${faqHtml([
-    ['Are these invoice templates really free?', 'Yes. Every invoice template here is free to fill in online and download as an editable Word file or printable PDF, with no account, no sign-up and nothing uploaded. You can also download a sample .docx to adapt offline.'],
-    ['Can I download the invoice as a PDF?', 'Yes. Fill it in online in your browser, then use Print \u2192 Save as PDF (or the built-in PDF button) to email a printable PDF invoice to your client.'],
-    ['Do the templates calculate VAT and totals for me?', 'Yes. Subtotals, VAT/GST (UK, EU, Australia, Canada, New Zealand, South Africa, Ireland), discounts and totals calculate automatically as you type line items. Your next invoice remembers your business details and number.'],
-    ['Is there a UK VAT invoice template?', 'Yes \u2014 pick the UK VAT starter from the By country list and it opens pre-set to 20% VAT with your VAT registration number field, matching HMRC rules for a full VAT invoice. Other starters handle Australian GST, Canadian GST/HST and more.'],
-    ['Is there a blank invoice template I can just fill in?', 'Yes. The Blank invoice starter is the simplest \u2014 open it, add line items, tax and your client details, then download the Word file or PDF.'],
-  ])}
+  ${faqHtml(INVOICE_TEMPLATE_FAQS)}
   <!--nav--><div class="feature mt-25"><h2>Start an invoice now</h2><p>The app opens the invoice with your details, the next number and today's date already filled in. Choose a starter here or open the general invoice and change the lines.</p><p class="mt-1"><a class="btn btn-primary" href="${rel}app/#/start/invoice">Open the invoice app</a> <a class="btn" href="${rel}templates/invoice.html">See the invoice template</a></p></div><!--/nav-->
 </div></section>
 ${hubCta(rel, 'app/#/start/invoice', 'Make an invoice, free')}

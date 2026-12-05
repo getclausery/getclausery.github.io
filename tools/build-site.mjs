@@ -145,7 +145,7 @@ function hasDef(extraHead, id) {
   }
   return false;
 }
-function buildSiteLd(extraHead = '', skipAll = false) {
+function buildSiteLd(extraHead = '', skipAll = false, pagePath = '') {
   if (skipAll) return '';
   const blocks = [];
   if (!hasDef(extraHead, `${SITE}#website`)) blocks.push(wsNode);
@@ -154,8 +154,12 @@ function buildSiteLd(extraHead = '', skipAll = false) {
   if (!hasDef(extraHead, `${SITE}about/#editors`)) blocks.push(editorNode);
   if (!hasDef(extraHead, `${SITE}#app`)) blocks.push(appNode);
   if (!hasDef(extraHead, `${SITE}#source`)) blocks.push(srcNode);
-  if (!hasDef(extraHead, `${SITE}#feed`)) blocks.push(feedNode);
-  if (!hasDef(extraHead, `${SITE}#releases-feed`)) blocks.push(releasesFeedNode);
+  // WebFeed @ids must be unique per page to avoid cross-page @id collisions.
+  // Homepage (pagePath === '') keeps the canonical ${SITE}#feed; every other page gets a page-scoped id.
+  const feedId = pagePath ? `${SITE}${pagePath}#feed` : `${SITE}#feed`;
+  const releasesFeedId = pagePath ? `${SITE}${pagePath}#releases-feed` : `${SITE}#releases-feed`;
+  if (!hasDef(extraHead, feedId)) blocks.push({ ...feedNode, '@id': feedId });
+  if (!hasDef(extraHead, releasesFeedId)) blocks.push({ ...releasesFeedNode, '@id': releasesFeedId });
   return blocks.map((n) => `<script type="application/ld+json">${JSON.stringify(n)}</script>`).join('');
 }
 for (const p of pages) {
@@ -239,7 +243,7 @@ for (const p of pages) {
       ? { '@type': 'ImageObject', url: `${SITE}${p.ogImage}`, width: 1200, height: 630, ...(p.ogImage !== 'assets/og.png' ? { caption: stripTags(p.title) } : {}), inLanguage: 'en-GB' }
       : { '@type': 'ImageObject', url: `${SITE}assets/og.png`, width: 1200, height: 630 };
     const articleWordCount = renderedBody.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').split(/\s+/).filter(Boolean).length;
-  const articleLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', '@id': `${SITE}${p.path}#article`, isPartOf: { '@id': `${SITE}${p.path}#webpage` }, headline: p.title, description: p.description, genre: 'Business', datePublished: p.published, dateModified: modified, ...(modified ? { lastReviewed: modified, reviewedBy: { '@id': `${SITE}about/#editors`, name: 'Clausery editors' } } : {}), inLanguage: 'en-GB', image: [articleImage], thumbnailUrl: `${SITE}${p.ogImage && p.ogImage !== 'assets/og.png' ? p.ogImage : 'assets/og.png'}`, wordCount: articleWordCount, timeRequired: `PT${Math.max(1, Math.round(articleWordCount/220))}M`, accessMode: ['textual', 'visual'], accessModeSufficient: [['textual']], accessibilityFeature: ['alternativeText', 'highContrastDisplay', 'readingOrder', 'structuralNavigation', 'tableOfContents', 'longDescription'], accessibilityHazard: ['none'], accessibilityControl: ['fullKeyboardControl', 'fullMouseControl', 'fullTouchControl'], accessibilityAPI: ['ARIA'], license: `${SITE}legal/license.html`, copyrightYear: YEAR, copyrightHolder: { '@id': `${SITE}#organization` }, copyrightNotice: `© ${YEAR} Clausery. Open source under AGPLv3.`, isAccessibleForFree: true, isFamilyFriendly: true, mainEntityOfPage: `${SITE}${p.path}`, ...(p._sources ? { citation: p._sources.map(([, u]) => u) } : {}), ...(topics.length ? { about: topics } : {}), ...(headings.length >= 3 ? { articleSection: headings.map((h) => h.text) } : {}), author: { '@id': `${SITE}about/#editors`, name: 'Clausery editors' }, publisher: { '@id': `${SITE}#organization` } })}</script>`;
+  const articleLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', '@id': `${SITE}${p.path}#article`, isPartOf: { '@id': `${SITE}${p.path}#webpage` }, headline: p.title, description: p.description, genre: 'Business', datePublished: p.published, dateModified: modified, ...(modified ? { lastReviewed: modified, reviewedBy: { '@id': `${SITE}about/#editors`, name: 'Clausery editors' } } : {}), inLanguage: 'en-GB', image: [articleImage], thumbnailUrl: `${SITE}${p.ogImage && p.ogImage !== 'assets/og.png' ? p.ogImage : 'assets/og.png'}`, wordCount: articleWordCount, timeRequired: `PT${Math.max(1, Math.round(articleWordCount/220))}M`, accessMode: ['textual', 'visual'], accessModeSufficient: [['textual']], accessibilityFeature: ['alternativeText', 'highContrastDisplay', 'readingOrder', 'structuralNavigation', 'tableOfContents', 'longDescription'], accessibilityHazard: ['none'], accessibilityControl: ['fullKeyboardControl', 'fullMouseControl', 'fullTouchControl'], accessibilityAPI: ['ARIA'], license: `${SITE}legal/license.html`, copyrightYear: YEAR, copyrightHolder: { '@id': `${SITE}#organization` }, copyrightNotice: `© ${YEAR} Clausery. Open source under AGPLv3.`, isAccessibleForFree: true, isFamilyFriendly: true, mainEntityOfPage: `${SITE}${p.path}`, ...(p._sources ? { citation: p._sources.map(([, u]) => u) } : {}), ...(topics.length ? { about: topics } : {}), ...(headings.length >= 3 ? { articleSection: headings.map((h) => h.text) } : {}), author: { '@id': `${SITE}about/#editors`, name: 'Clausery editors' }, publisher: { '@id': `${SITE}#organization`, name: 'Clausery' } })}</script>`;
     p.extraHead = articleLd + (p.extraHead || '');
     if (p._howTo) {
     const hasSteps = /<h2[^>]*>(What to include|How to|Steps to|Steps|What goes|What to write|How you can|How)/i.test(renderedBody) && /<ol>\s*<li><strong>/.test(renderedBody);
@@ -255,13 +259,21 @@ for (const p of pages) {
         ['Do I need a lawyer to review it?', 'These are general samples, not legal advice. Contract, employment and tax rules differ by country and state, so have anything important reviewed for your jurisdiction.'],
         ['Can I edit it in Word?', 'Yes. Download the .docx and edit it like any Word document, or add {tags} to turn it into a reusable questionnaire.'],
       ];
-      p.extraHead += faqLd(generic);
       const inj = `<h2>Common questions</h2>\n<div class="faq">${generic.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
+      let injected = false;
       if (renderedBody.includes('data-helpful=')) {
-        renderedBody = renderedBody.replace(/<p class="helpful helpful"/, inj + '\n<p');
-      } else {
-        renderedBody = renderedBody.replace(/(<\/div><\/section>)\s*$/, inj + '\n$1');
+        const next = renderedBody.replace(/<p class="helpful helpful"/, inj + '\n<p');
+        if (next !== renderedBody) { renderedBody = next; injected = true; }
       }
+      if (!injected) {
+        const next = renderedBody.replace(/(<\/div><\/section>)\s*$/, inj + '\n$1');
+        if (next !== renderedBody) { renderedBody = next; injected = true; }
+      }
+      if (!injected) {
+        const next = renderedBody.replace(/<\/body>/, inj + '\n</body>');
+        if (next !== renderedBody) { renderedBody = next; injected = true; }
+      }
+      if (injected) p.extraHead += faqLd(generic);
     }
     } // close _howTo-only FAQ/HowTo block
     } // close p.published Article block
@@ -354,7 +366,7 @@ for (const p of pages) {
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.lead', 'main p:first-of-type'] },
     mentions: { '@id': `${SITE}#app` }, breadcrumb: { '@id': `${SITE}${p.path}#breadcrumb` },
   })}</script>`;
-  const siteLd = buildSiteLd(p.extraHead || '', skipSiteLd);
+  const siteLd = buildSiteLd(p.extraHead || '', skipSiteLd, p.path);
   const pageLd = pageNodeLd + siteLd;
   const body = renderedBody !== null ? renderedBody : p.body(rel);
   // Inject a 3-question FAQ block + FAQPage JSON-LD on major hub index pages to answer top-of-funnel objections
@@ -470,7 +482,6 @@ for (const p of pages) {
   let finalBody = body;
   if (hubFaq && !/class="faq"/.test(finalBody)) {
     const faqHtml = `<div class="faq mt-25"><h2 style="font-size:1.15rem">Common questions</h2>${hubFaq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
-    p.extraHead = (p.extraHead || '') + faqLd(hubFaq);
     // Insert FAQ at the best available anchor, in priority order:
     //  1) before the <!--nav--> CTA marker
     //  2) before a trailing .docs-cta paragraph (docs landing pages)
@@ -493,8 +504,15 @@ for (const p of pages) {
       if (m) { finalBody = finalBody.slice(0, m.index) + faqHtml + finalBody.slice(m.index); inserted = true; }
     }
     if (!inserted) {
-      finalBody = finalBody.replace('</main>', faqHtml + '</main>');
+      const next = finalBody.replace('</main>', faqHtml + '</main>');
+      if (next !== finalBody) { finalBody = next; inserted = true; }
     }
+    if (!inserted) {
+      const next = finalBody.replace('</body>', faqHtml + '</body>');
+      if (next !== finalBody) { finalBody = next; inserted = true; }
+    }
+    // Only add FAQ JSON-LD if the visible FAQ was successfully injected.
+    if (inserted) p.extraHead = (p.extraHead || '') + faqLd(hubFaq);
   }
   // Inject a cross-type "Related reading" block on long-form pages, just before the helpful widget (or the final
   // </div></section> if there is no widget). This tightens internal-link clusters between templates ↔ clauses ↔
@@ -743,7 +761,7 @@ console.log(`wrote search-index.json (${Buffer.byteLength(searchJson)} bytes, ${
   const listItems = indexable.map((p,i)=>({'@type':'ListItem',position:i+1,name:SEO_TITLES[p.path]||p.title,url:`${SITE}${p.path.replace(/\/index\.html$/,'/')}`}));
   const extraHead = `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage','@id':`${SITE}sitemap/#webpage`,url:`${SITE}sitemap/`,name:'Sitemap — every page on Clausery',description:`${total} public pages on Clausery: invoices, templates, guides, calculators and docs, all free Word files you can edit in the browser.`,inLanguage:'en-GB',isPartOf:{'@id':`${SITE}#website`},publisher:{'@id':`${SITE}#organization`},datePublished:today,dateModified:today,lastReviewed:today,reviewedBy:{'@id':`${SITE}about/#editors`},license:`${SITE}legal/license.html`,copyrightYear:YEAR,copyrightHolder:{'@id':`${SITE}#organization`},copyrightNotice:`© ${YEAR} Clausery. Open source under AGPLv3.`,isAccessibleForFree:true,isFamilyFriendly:true,thumbnailUrl:`${SITE}assets/og.png`,accessMode:['textual','visual'],accessModeSufficient:[['textual']],accessibilityFeature:['alternativeText','highContrastDisplay','readingOrder','structuralNavigation','tableOfContents','longDescription'],accessibilityHazard:['none'],accessibilityControl:['fullKeyboardControl','fullMouseControl','fullTouchControl'],accessibilityAPI:['ARIA'],mainContentOfPage:{'@type':'WebPageElement','@id':`${SITE}sitemap/#main-content`,cssSelector:'main'},mainEntityOfPage:`${SITE}sitemap/`,speakable:{'@type':'SpeakableSpecification',cssSelector:['h1','.lead','main p:first-of-type']},breadcrumb:{'@id':`${SITE}sitemap/#breadcrumb`},mainEntity:{'@type':'ItemList',numberOfItems:listItems.length,itemListElement:listItems}})}</script>`;
   mkdirSync('sitemap',{recursive:true});
-  const sitemapSiteLd = buildSiteLd(extraHead, false);
+  const sitemapSiteLd = buildSiteLd(extraHead, false, 'sitemap/');
   const sh = head({title:'Sitemap (site map) — every page on Clausery', description:`Site map of every public page on Clausery: ${total} free Word invoices, templates, contracts, NDAs, guides, calculators and docs, all in one list.`,path:'sitemap/',extraHead: extraHead + sitemapSiteLd, modified: today, rel, up: SITE})+body+footer(rel);
   writeFileSync('sitemap/index.html',sh.replace(/<pre>/g,'<pre tabindex="0">'));
   console.log('wrote sitemap/index.html');

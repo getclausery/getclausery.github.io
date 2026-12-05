@@ -1,7 +1,7 @@
 {
  "": {
-  "date": "2026-11-23",
-  "hash": "de08343b761f9c4e"
+  "date": "2026-11-30",
+  "hash": "49bb3cbbc5ffc46a"
  },
  ".well-known/change-password": {
   "date": "2026-11-23",
@@ -32,8 +32,8 @@
   "hash": "358561507af0ba4d"
  },
  "best-legal-compliance-tools/": {
-  "date": "2026-11-23",
-  "hash": "e951735f9c0bd974"
+  "date": "2026-11-30",
+  "hash": "f825300738f14483"
  },
  "business-document-kit/": {
   "date": "2026-11-23",
@@ -360,8 +360,8 @@
   "hash": "e5097bc9f8bddb69"
  },
  "guides/how-to-save-an-invoice-as-pdf.html": {
-  "date": "2026-11-23",
-  "hash": "566c51640a3793e6"
+  "date": "2026-11-30",
+  "hash": "b96c3ed10046c451"
  },
  "guides/how-to-set-up-a-rent-payment-plan.html": {
   "date": "2026-11-23",
@@ -404,8 +404,8 @@
   "hash": "460432a508bdac3b"
  },
  "guides/how-to-write-a-payment-receipt.html": {
-  "date": "2026-11-23",
-  "hash": "818070547457e783"
+  "date": "2026-11-30",
+  "hash": "6eb804f9a7f34114"
  },
  "guides/how-to-write-a-performance-improvement-plan.html": {
   "date": "2026-11-23",
@@ -476,8 +476,8 @@
   "hash": "a7512cb2d2409387"
  },
  "guides/invoice-email-template.html": {
-  "date": "2026-11-23",
-  "hash": "9ba461d9a9365ae8"
+  "date": "2026-11-30",
+  "hash": "26618f7426e6b321"
  },
  "guides/is-an-mou-legally-binding.html": {
   "date": "2026-11-23",
@@ -580,8 +580,8 @@
   "hash": "4cfd0cac8a88e2e7"
  },
  "invoice-templates/": {
-  "date": "2026-11-23",
-  "hash": "8a2dccf6a518416e"
+  "date": "2026-11-30",
+  "hash": "a930f2b46d5ae73f"
  },
  "invoice-templates/australia-tax-invoice.html": {
   "date": "2026-11-23",
@@ -804,8 +804,8 @@
   "hash": "90b6c4d2cfcaebf9"
  },
  "pricing/": {
-  "date": "2026-11-23",
-  "hash": "2cb94588b407a2c1"
+  "date": "2026-11-30",
+  "hash": "9acd6bb6ba6e38ef"
  },
  "receipts/cash-receipt.html": {
   "date": "2026-11-23",
@@ -836,8 +836,8 @@
   "hash": "5e4137e952b3f2f7"
  },
  "templates/": {
-  "date": "2026-11-23",
-  "hash": "b5304a6e0d234a86"
+  "date": "2026-11-30",
+  "hash": "f2a9a10b5ef1a8df"
  },
  "templates/bill-of-sale-template.html": {
   "date": "2026-11-23",
@@ -924,8 +924,8 @@
   "hash": "41c039cca1937c82"
  },
  "templates/contract-template.html": {
-  "date": "2026-11-23",
-  "hash": "1ff4d109471d83f3"
+  "date": "2026-11-30",
+  "hash": "a33a063b02f9e18f"
  },
  "templates/contract-termination-letter-template.html": {
   "date": "2026-11-23",
