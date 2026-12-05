@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://getclausery.github.io/about/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/about/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/about/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/best-legal-compliance-tools/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/best-legal-compliance-tools/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/best-legal-compliance-tools/"/>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/changelog.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/changelog.html"/>
@@ -452,7 +452,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/docs/self-hosting.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/docs/self-hosting.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/docs/self-hosting.html"/>
@@ -479,7 +479,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/for/consultants.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/for/consultants.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/for/consultants.html"/>
@@ -488,7 +488,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/for/freelancers.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/for/freelancers.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/for/freelancers.html"/>
@@ -497,7 +497,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/for/hr-teams.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/for/hr-teams.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/for/hr-teams.html"/>
@@ -506,7 +506,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/for/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/for/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/for/"/>
@@ -515,7 +515,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/for/landlords.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/for/landlords.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/for/landlords.html"/>
@@ -524,7 +524,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/for/law-firms.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/for/law-firms.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/for/law-firms.html"/>
@@ -533,7 +533,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/for/startups.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/for/startups.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/for/startups.html"/>
@@ -542,7 +542,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/free-tools/amount-in-words.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/free-tools/amount-in-words.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/free-tools/amount-in-words.html"/>
@@ -551,7 +551,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/free-tools/deadline-calculator.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/free-tools/deadline-calculator.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/free-tools/deadline-calculator.html"/>
@@ -569,7 +569,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/free-tools/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/free-tools/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/free-tools/"/>
@@ -587,7 +587,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/free-tools/late-payment-interest.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/free-tools/late-payment-interest.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/free-tools/late-payment-interest.html"/>
@@ -623,7 +623,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/free-tools/template-checker.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/free-tools/template-checker.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/free-tools/template-checker.html"/>
@@ -740,7 +740,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/guides/how-to-save-an-invoice-as-pdf.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/guides/how-to-save-an-invoice-as-pdf.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/guides/how-to-save-an-invoice-as-pdf.html"/>
@@ -839,7 +839,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/guides/how-to-write-a-payment-receipt.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/guides/how-to-write-a-payment-receipt.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/guides/how-to-write-a-payment-receipt.html"/>
@@ -1010,7 +1010,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/guides/invoice-email-template.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/guides/invoice-email-template.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/guides/invoice-email-template.html"/>
@@ -1244,12 +1244,12 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getclausery.github.io/"/>
-    <priority>1.0</priority>    <image:image><image:loc>https://getclausery.github.io/assets/og/home.png</image:loc><image:title>Free Invoice Template — Download in 60 Seconds, No Sign-Up</image:title>    </image:image>
+    <priority>1.0</priority>    <image:image><image:loc>https://getclausery.github.io/assets/og/home.png</image:loc><image:title>Clausery — Free Editable Word Invoices, Contracts &amp; NDAs</image:title>    </image:image>
   </url>
   <url>
     <loc>https://getclausery.github.io/invoice-templates/australia-tax-invoice.html</loc>
@@ -1442,7 +1442,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/invoice-templates/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/invoice-templates/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/invoice-templates/"/>
@@ -1748,7 +1748,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/pricing/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/pricing/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/pricing/"/>
@@ -1829,7 +1829,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/bill-of-sale.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/bill-of-sale.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/bill-of-sale.html"/>
@@ -1847,7 +1847,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/board-resolution.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/board-resolution.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/board-resolution.html"/>
@@ -1865,7 +1865,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/business-sale-nda.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/business-sale-nda.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/business-sale-nda.html"/>
@@ -1883,7 +1883,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/catering-contract.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/catering-contract.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/catering-contract.html"/>
@@ -1901,7 +1901,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/cease-and-desist-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/cease-and-desist-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/cease-and-desist-letter.html"/>
@@ -1928,7 +1928,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/change-order-form.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/change-order-form.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/change-order-form.html"/>
@@ -1946,7 +1946,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/cleaning-services-contract.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/cleaning-services-contract.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/cleaning-services-contract.html"/>
@@ -1964,7 +1964,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/coaching-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/coaching-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/coaching-agreement.html"/>
@@ -1982,7 +1982,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/consignment-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/consignment-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/consignment-agreement.html"/>
@@ -2000,7 +2000,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/consulting-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/consulting-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/consulting-agreement.html"/>
@@ -2009,7 +2009,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/contract-template.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/contract-template.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/contract-template.html"/>
@@ -2027,7 +2027,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/contract-termination-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/contract-termination-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/contract-termination-letter.html"/>
@@ -2045,7 +2045,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/contractor-nda.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/contractor-nda.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/contractor-nda.html"/>
@@ -2063,7 +2063,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/credit-note.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/credit-note.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/credit-note.html"/>
@@ -2081,7 +2081,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/employee-nda.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/employee-nda.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/employee-nda.html"/>
@@ -2099,7 +2099,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/employee-warning-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/employee-warning-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/employee-warning-letter.html"/>
@@ -2117,7 +2117,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/employment-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/employment-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/employment-agreement.html"/>
@@ -2135,7 +2135,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/employment-termination-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/employment-termination-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/employment-termination-letter.html"/>
@@ -2144,7 +2144,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/employment-verification-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/employment-verification-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/employment-verification-letter.html"/>
@@ -2171,7 +2171,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/engagement-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/engagement-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/engagement-letter.html"/>
@@ -2189,7 +2189,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/equipment-rental-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/equipment-rental-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/equipment-rental-agreement.html"/>
@@ -2207,7 +2207,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/event-planning-contract.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/event-planning-contract.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/event-planning-contract.html"/>
@@ -2234,7 +2234,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/expense-reimbursement-form.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/expense-reimbursement-form.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/expense-reimbursement-form.html"/>
@@ -2261,7 +2261,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/freelance-writing-contract.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/freelance-writing-contract.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/freelance-writing-contract.html"/>
@@ -2279,7 +2279,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/general-release.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/general-release.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/general-release.html"/>
@@ -2297,7 +2297,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/gift-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/gift-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/gift-letter.html"/>
@@ -2315,7 +2315,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/graphic-design-contract.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/graphic-design-contract.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/graphic-design-contract.html"/>
@@ -2333,7 +2333,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/hold-harmless-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/hold-harmless-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/hold-harmless-agreement.html"/>
@@ -2342,7 +2342,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/independent-contractor-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/independent-contractor-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/independent-contractor-agreement.html"/>
@@ -2360,12 +2360,12 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getclausery.github.io/templates/"/>
-    <priority>0.8</priority>    <image:image><image:loc>https://getclausery.github.io/assets/og/marketing.png</image:loc><image:title>Free Word Templates | PDF &amp; Docx (No Signup)</image:title>    </image:image>
+    <priority>0.8</priority>    <image:image><image:loc>https://getclausery.github.io/assets/og/marketing.png</image:loc><image:title>Free Editable Word Templates | PDF &amp; Docx (No Signup)</image:title>    </image:image>
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/internship-offer-letter-template.html</loc>
@@ -2378,7 +2378,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/internship-offer-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/internship-offer-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/internship-offer-letter.html"/>
@@ -2387,7 +2387,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/invoice.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/invoice.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/invoice.html"/>
@@ -2405,7 +2405,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/job-description.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/job-description.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/job-description.html"/>
@@ -2423,7 +2423,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/landlord-reference-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/landlord-reference-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/landlord-reference-letter.html"/>
@@ -2441,7 +2441,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/late-rent-notice.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/late-rent-notice.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/late-rent-notice.html"/>
@@ -2459,7 +2459,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/lease-renewal-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/lease-renewal-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/lease-renewal-letter.html"/>
@@ -2477,7 +2477,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/lease-termination-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/lease-termination-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/lease-termination-agreement.html"/>
@@ -2495,7 +2495,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/letter-of-intent.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/letter-of-intent.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/letter-of-intent.html"/>
@@ -2513,7 +2513,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/liability-waiver.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/liability-waiver.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/liability-waiver.html"/>
@@ -2531,7 +2531,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/loan-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/loan-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/loan-agreement.html"/>
@@ -2549,7 +2549,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/meeting-minutes.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/meeting-minutes.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/meeting-minutes.html"/>
@@ -2567,7 +2567,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/memorandum-of-understanding.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/memorandum-of-understanding.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/memorandum-of-understanding.html"/>
@@ -2585,7 +2585,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/move-in-checklist.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/move-in-checklist.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/move-in-checklist.html"/>
@@ -2603,7 +2603,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/mutual-nda.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/mutual-nda.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/mutual-nda.html"/>
@@ -2621,7 +2621,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/nanny-contract.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/nanny-contract.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/nanny-contract.html"/>
@@ -2639,7 +2639,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/non-compete-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/non-compete-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/non-compete-agreement.html"/>
@@ -2666,7 +2666,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/non-solicitation-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/non-solicitation-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/non-solicitation-agreement.html"/>
@@ -2684,7 +2684,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/notice-to-vacate.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/notice-to-vacate.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/notice-to-vacate.html"/>
@@ -2702,7 +2702,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/offer-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/offer-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/offer-letter.html"/>
@@ -2720,7 +2720,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/one-way-nda.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/one-way-nda.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/one-way-nda.html"/>
@@ -2738,7 +2738,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/partnership-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/partnership-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/partnership-agreement.html"/>
@@ -2756,7 +2756,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/payment-demand-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/payment-demand-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/payment-demand-letter.html"/>
@@ -2783,7 +2783,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/payment-receipt.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/payment-receipt.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/payment-receipt.html"/>
@@ -2801,7 +2801,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/payment-reminder-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/payment-reminder-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/payment-reminder-letter.html"/>
@@ -2819,7 +2819,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/performance-improvement-plan.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/performance-improvement-plan.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/performance-improvement-plan.html"/>
@@ -2837,7 +2837,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/personal-training-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/personal-training-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/personal-training-agreement.html"/>
@@ -2855,7 +2855,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/pet-addendum.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/pet-addendum.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/pet-addendum.html"/>
@@ -2873,7 +2873,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/pet-sitting-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/pet-sitting-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/pet-sitting-agreement.html"/>
@@ -2891,7 +2891,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/photo-release-form.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/photo-release-form.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/photo-release-form.html"/>
@@ -2909,7 +2909,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/photography-contract.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/photography-contract.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/photography-contract.html"/>
@@ -2927,7 +2927,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/promissory-note.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/promissory-note.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/promissory-note.html"/>
@@ -2945,7 +2945,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/promotion-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/promotion-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/promotion-letter.html"/>
@@ -2963,7 +2963,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/purchase-order.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/purchase-order.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/purchase-order.html"/>
@@ -2981,7 +2981,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/quote.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/quote.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/quote.html"/>
@@ -2999,7 +2999,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/reference-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/reference-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/reference-letter.html"/>
@@ -3017,7 +3017,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/remote-work-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/remote-work-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/remote-work-agreement.html"/>
@@ -3035,7 +3035,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/rent-increase-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/rent-increase-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/rent-increase-letter.html"/>
@@ -3053,7 +3053,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/rent-payment-plan-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/rent-payment-plan-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/rent-payment-plan-agreement.html"/>
@@ -3071,7 +3071,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/rent-receipt.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/rent-receipt.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/rent-receipt.html"/>
@@ -3089,7 +3089,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/rental-application.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/rental-application.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/rental-application.html"/>
@@ -3107,7 +3107,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/residential-lease-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/residential-lease-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/residential-lease-agreement.html"/>
@@ -3125,7 +3125,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/resignation-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/resignation-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/resignation-letter.html"/>
@@ -3143,7 +3143,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/retainer-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/retainer-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/retainer-agreement.html"/>
@@ -3161,7 +3161,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/room-rental-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/room-rental-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/room-rental-agreement.html"/>
@@ -3179,7 +3179,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/roommate-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/roommate-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/roommate-agreement.html"/>
@@ -3188,7 +3188,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/salary-increase-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/salary-increase-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/salary-increase-letter.html"/>
@@ -3215,7 +3215,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/sales-commission-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/sales-commission-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/sales-commission-agreement.html"/>
@@ -3233,7 +3233,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/security-deposit-return-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/security-deposit-return-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/security-deposit-return-letter.html"/>
@@ -3251,7 +3251,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/service-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/service-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/service-agreement.html"/>
@@ -3269,7 +3269,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/severance-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/severance-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/severance-agreement.html"/>
@@ -3287,7 +3287,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/social-media-management-contract.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/social-media-management-contract.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/social-media-management-contract.html"/>
@@ -3305,7 +3305,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/statement-of-work.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/statement-of-work.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/statement-of-work.html"/>
@@ -3323,7 +3323,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/subcontractor-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/subcontractor-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/subcontractor-agreement.html"/>
@@ -3341,7 +3341,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/sublease-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/sublease-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/sublease-agreement.html"/>
@@ -3359,7 +3359,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/tutoring-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/tutoring-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/tutoring-agreement.html"/>
@@ -3368,7 +3368,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/two-weeks-notice-letter.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/two-weeks-notice-letter.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/two-weeks-notice-letter.html"/>
@@ -3395,7 +3395,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/video-production-contract.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/video-production-contract.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/video-production-contract.html"/>
@@ -3413,7 +3413,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/virtual-assistant-agreement.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/virtual-assistant-agreement.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/virtual-assistant-agreement.html"/>
@@ -3431,7 +3431,7 @@
   </url>
   <url>
     <loc>https://getclausery.github.io/templates/web-design-contract.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://getclausery.github.io/templates/web-design-contract.html"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://getclausery.github.io/templates/web-design-contract.html"/>

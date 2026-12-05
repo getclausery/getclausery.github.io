@@ -2670,7 +2670,8 @@ const docLd = (h) => {
     creator: { '@id': `${SITE}#organization` },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
   };
-  if (hasDl) doc.contentUrl = `${SITE}${dl}`;
+  if (!hasDl) return '';
+  doc.contentUrl = `${SITE}${dl}`;
   return `<script type="application/ld+json">${JSON.stringify(doc)}</script>`;
 };
 

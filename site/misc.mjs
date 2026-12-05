@@ -5,6 +5,11 @@ import { TRIAL_DAYS, REFUND_DAYS } from '../app/config.js';
 // with the HTML changelog below. Date format is "D MMMM YYYY" (English, UTC). summary is a one-line
 // description used as the Atom entry title and summary.
 export const releases = [
+  {"version":"2.248.0","date":"18 October 2026","summary":"CTR trigger: added Editable to the templates index title (Free Editable Word Templates | PDF & Docx, No Signup) so the /templates/ hub ranks and clicks better for editable-document searches."},
+  {"version":"2.247.0","date":"18 October 2026","summary":"Vertical page fixes: capitalised the For HR teams eyebrow heading on audience pages, and added Team plan ($49/month, five seats) framing to the law-firms and hr-teams cost answers so firms and HR teams see the right plan for shared templates."},
+  {"version":"2.246.0","date":"18 October 2026","summary":"SERP conversion-leak fixes: retargeted free-tool sticky CTAs to the relevant invoice/receipt/notice/contract templates; clarified tagged-template download as \"Download Blank Word File (.docx)\"; relocated dev/build jargon out of the About and security docs (enterprise keygen guidance moved to the self-hosting context); anchored the AGPL open-source license to paid pricing/checkout so the free core and paid plans are distinct."},
+  {"version":"2.245.0","date":"18 October 2026","summary":"Monetization and conversion: removed contradictory \"checkout not open yet\" copy now that Lemon Squeezy checkout is live; removed unverified anonymous testimonials; broadened homepage title and H1 from invoice-only to full document generator (invoices, contracts, NDAs); added Lifetime Pro one-time tier ($99) to pricing page; updated meta description accordingly."},
+  {"version":"2.244.0","date":"18 October 2026","summary":"Schema: breadcrumb and image structured data zero errors, FAQ visibility fixed on invoice-templates, best-legal-compliance-tools and templates hub pages; CollectionPage ItemList on legal roundup page."},
   {"version":"2.243.0","date":"18 October 2026","summary":"Visibility: buyer-question pages, CollectionPage + Review schema, header/footer/guide/internal links to the roundup page."},
   {"version":"2.242.0","date":"18 October 2026","summary":"Fixed calculator-to-invoice handoff, including zero values, currency and invalid deposits."},
   {"version":"2.241.0","date":"18 October 2026","summary":"Fixed UK and US non-tax invoice examples and non-VAT preset defaults."},
@@ -262,6 +267,8 @@ export const pages = [
     body: (rel) => `<section class="section"><div class="wrap prose">
 <h1>Changelog <a href="${rel}releases.xml" style="font-size:.8rem;font-weight:500;vertical-align:middle;margin-left:.5rem" title="Subscribe to releases (Atom feed)"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><path d="M6.18 15.64a2.18 2.18 0 012.18 2.18M4 4.44A15.56 15.56 0 0119.56 20M4 10.75a9.25 9.25 0 019.25 9.25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Atom feed</a></h1>
 <p><a class="btn btn-primary" href="${rel}app/">Open Clausery, free</a> <a class="btn" href="${rel}templates/">Free templates</a></p>
+<h2 id="v2-246-0">2.246.0 <span class="small muted">— 18 October 2026</span></h2>
+<ul><li><strong>Conversion-leak fixes.</strong> Sticky CTAs now match each calculator's template; tagged-template download renamed as \"Download Blank Word File (.docx)\"; dev jargon relocated; AGPL anchored to pricing/checkout.</li></ul>
 <h2 id="v2-242-0">2.242.0 <span class="small muted">— 18 October 2026</span></h2>
 <ul><li><strong>Calculator handoff.</strong> Demo and deposit amounts now carry into drafts, including zeros. Invalid deposits cannot send stale amounts; existing workspace currency is retained with a warning.</li></ul>
 <span id="v2-242-1" aria-hidden="true"></span>

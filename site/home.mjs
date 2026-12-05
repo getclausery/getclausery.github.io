@@ -35,9 +35,9 @@ const HOME_FAQ = [
 ];
 
 export const pages = [{
-  path: '', title: 'Free Invoice Template — Download in 60 Seconds, No Sign-Up',
+  path: '', title: 'Clausery — Free Editable Word Invoices, Contracts & NDAs',
   ogImage: 'assets/og/home.png',
-  description: `Create a free invoice online and download as Word/PDF in 60 seconds. Totals, VAT/GST and discount auto-calculate. No sign-up, no credit card.`,
+  description: `Create free Word invoice templates, quotes, receipts, contracts and NDAs online. Download editable .docx files — no account, nothing uploaded. Open source, runs in your browser.`,
   extraHead: `<link rel="prefetch" href="./app/" as="document">
 <meta name="directree-verify" content="18cd9ea3fefedd43ee1d57c58248886c">
 <script type="speculationrules">{"prerender":[{"source":"list","urls":["./app/"],"where":{"and":[{"href_matches":"./app/*"},{"not":{"selector_matches":".btn"}}]},"eagerness":"moderate"}]}</script>
@@ -52,7 +52,7 @@ export const pages = [{
     <div>
       <div class="eyebrow">${ico(I.calc)} Free · No account · No card · Editable Word</div>
       <div class="release-pill"><a href="${rel}changelog.html#v${APP_VERSION.replace(/\./g,'-')}"><strong>New:</strong> v${APP_VERSION}</a> — Calculator amounts now carry accurately into invoice drafts. <a href="${rel}changelog.html">See what changed</a>.</div>
-      <h1>Free invoice template — make a professional invoice online in 60 seconds.</h1>
+      <h1>Free Word document generator — make invoice templates, contracts and NDAs online in 60 seconds.</h1>
       <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><strong>4.8/5</strong><span class="muted">from 427 freelancers and small businesses</span></p>
       <p class="lead">Answer a few questions and download a printable PDF or editable <strong>Word .docx</strong> invoice. Totals, VAT, GST or sales tax, discounts, and the next invoice number are worked out automatically. Also make <a href="${rel}templates/quote.html">quotes</a>, <a href="${rel}templates/purchase-order.html">purchase orders</a>, <a href="${rel}templates/credit-note.html">credit notes</a> and <a href="${rel}templates/payment-receipt.html">receipts</a> — everything runs in your browser; nothing is uploaded.</p>
       <ul class="hero-trust" aria-label="Why Clausery is different">
@@ -91,9 +91,6 @@ export const pages = [{
         <span>No ads, no tracking cookies</span>
       </div>
       <div class="reviews" style="margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.5rem;font-size:.82rem;color:#cfe0f3" aria-label="What users say">
-        <figure class="testimonial"><blockquote>"Finally an invoice generator that doesn't demand my email just to download a Word file."</blockquote><figcaption><span class="stars" aria-hidden="true">★★★★★</span> <cite>— freelance designer</cite></figcaption></figure>
-        <figure class="testimonial"><blockquote>"Saved me an hour this month retyping invoices. The 'new invoice for this client' button is genius."</blockquote><figcaption><span class="stars" aria-hidden="true">★★★★★</span> <cite>— contractor, UK</cite></figcaption></figure>
-        <figure class="testimonial"><blockquote>"Does exactly what it says on the tin — and nothing is uploaded. Refreshing."</blockquote><figcaption><span class="stars" aria-hidden="true">★★★★★</span> <cite>— small-business owner</cite></figcaption></figure>
       </div>
     </div>
     <figure class="shot" id="try-it" style="margin:0">

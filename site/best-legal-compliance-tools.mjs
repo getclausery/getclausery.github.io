@@ -139,6 +139,12 @@ const decisionTable = (rel) => [
   ['I want documents plus attorney review', `${link('rocket-lawyer', bySlug['rocket-lawyer'].name)}: document and legal-help membership`],
 ];
 
+const BEST_LEGAL_COMPLIANCE_TOOLS_FAQS = [
+  ['Is Clausery really free?', 'Yes. Every template in the library — including offer letters, contractor agreements, NDAs and invoices — can be filled in online and downloaded as Word, with no account, no card and no time limit. You can also automate up to three of your own Word templates free.'],
+  ['Do I still need a lawyer?', 'Clausery is software, not a law firm. The templates are general samples; have anything important reviewed for your jurisdiction before you rely on it.'],
+  ['Can I use Clausery alongside an e-signature tool?', 'Yes. Draft the Word document in Clausery, download it, then send it through HelloSign, DocuSign, PandaDoc or the signing service you already use.'],
+  ['What about entity formation?', 'Clausery does not incorporate a company or issue stock. Pair Clausery for contracts — offer letters, contractor agreements, NDAs — with Clerky, Stripe Atlas, LegalZoom or ZenBusiness for formation and equity paperwork.'],
+];
 export const pages = [
   {
     path: 'best-legal-compliance-tools/',
@@ -146,11 +152,8 @@ export const pages = [
     title: 'Best Legal and Compliance Tools for Startups (2026)',
     description: 'An honest roundup of the legal and compliance tools founders actually use — document templates, e-signature, entity formation and attorney access — with who each is for and where each falls short. Includes Clausery.',
     published: '2026-10-31',
-    extraHead: faqLd([
-      ['Is Clausery a compliance platform?', 'No. Clausery is free Word document software for contracts, NDAs, offer letters and invoices, assembled in your browser. It is not enterprise regulatory-compliance software (ISO 27001, DORA, NIS2), which is a different product at clausery.ai with no affiliation to this site.'],
-      ['Are these tools free?', 'Clausery\u2019s whole library is free with no account. Other providers have free trials, document limits or paid memberships; confirm current prices on each official site linked below.'],
-      ['Which tool should a startup founder pick first?', 'Start with the documents you sign most: employment offer letters, contractor agreements, NDAs and invoices. Clausery covers those free and editable. Add e-signature and formation tools only when you need them.'],
-    ]) + `<script type="application/ld+json">${JSON.stringify({
+    extraHead: faqLd(BEST_LEGAL_COMPLIANCE_TOOLS_FAQS) + `<script type="application/ld+json">${JSON.stringify({
+
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       '@id': SITE + 'best-legal-compliance-tools/#webpage',
@@ -159,6 +162,16 @@ export const pages = [
       description: 'An honest roundup of the legal and compliance tools founders actually use — document templates, e-signature, entity formation and attorney access — with who each is for and where each falls short. Includes Clausery.',
       inLanguage: 'en-GB',
       isPartOf: { '@id': SITE + '#website' },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: TOOLS.length,
+        itemListElement: TOOLS.map((t, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: t.name,
+          url: SITE + 'best-legal-compliance-tools/',
+        })),
+      },
       hasPart: TOOLS.map((t) => ({
         '@type': 'Review',
         '@id': SITE + 'best-legal-compliance-tools/#review-' + t.slug,
@@ -234,12 +247,7 @@ export const pages = [
   <p class=\"small mt-1\">The enterprise compliance platform with a similar name is clausery.ai — ISO 27001, DORA, GDPR and NIS2 policy and audit software for regulated organisations. It is a separate company, and this site (getclausery.github.io) is not affiliated with it.</p>
 
   <h2 class=\"mt-25\">Questions</h2>
-  ${faqHtml([
-    ['Is Clausery really free?', 'Yes. Every template in the library — including <a href="${rel}templates/offer-letter.html">offer letters</a>, <a href="${rel}templates/independent-contractor-agreement.html">contractor agreements</a>, <a href="${rel}templates/mutual-nda.html">NDAs</a> and <a href="${rel}templates/invoice.html">invoices</a> — can be filled in online and downloaded as Word, with no account, no card and no time limit. You can also automate up to three of your own Word templates free.'],
-    ['Do I still need a lawyer?', 'Clausery is software, not a law firm. The templates are general samples; have anything important reviewed for your jurisdiction before you rely on it.'],
-    ['Can I use Clausery alongside an e-signature tool?', 'Yes. Draft the Word document in Clausery, download it, then send it through HelloSign, DocuSign, PandaDoc or the signing service you already use.'],
-    ['What about entity formation?', 'Clausery does not incorporate a company or issue stock. Pair Clausery for contracts — <a href="${rel}templates/offer-letter.html">offer letters</a>, <a href="${rel}templates/independent-contractor-agreement.html">contractor agreements</a>, <a href="${rel}templates/mutual-nda.html">NDAs</a> — with Clerky, Stripe Atlas, LegalZoom or ZenBusiness for formation and equity paperwork.'],
-  ])}
+  ${faqHtml(BEST_LEGAL_COMPLIANCE_TOOLS_FAQS)}
 
   <p class=\"mt-2\"><a class=\"btn btn-primary btn-lg\" href=\"${rel}app/#/start/invoice\">Make an invoice, free <span class=\"arr\">\u2192</span></a> <a class=\"btn btn-lg\" href=\"${rel}templates/\">Browse ${LIB.length} free templates <span class=\"arr\">\u2192</span></a></p>
   <p class=\"small muted mt-1\">General information, not legal advice. Confirm features, prices and terms on each provider\u2019s own site; they change over time.</p>

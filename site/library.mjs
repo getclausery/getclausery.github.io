@@ -709,10 +709,10 @@ const hubTitle = (s) => {
 
 export const pages = [
   {
-    path: 'templates/', ogImage: 'assets/og/marketing.png', title: 'Free Word Templates | PDF & Docx (No Signup)',
+    path: 'templates/', ogImage: 'assets/og/marketing.png', title: 'Free Editable Word Templates | PDF & Docx (No Signup)',
     description: `${LIB.length} free Word templates you can fill in online and download as printable PDF or editable .docx — invoices, quotes, receipts, NDAs, contracts, employment letters, lease agreements and landlord forms. No account, no card, nothing uploaded.`,
     extraHead: crumbsLd([['Home', ''], ['Templates', 'templates/']]) + faqLd([
-      ['Are these Word templates really free?', 'Yes. Every template on this page is free to fill in online and download as an editable Word .docx or printable PDF, with no account, no sign-up and nothing uploaded. You can also download a .zip of all 87 templates at once.'],
+      ['Are these Word templates really free?', 'Yes. Every template here is free to fill in online and download as an editable Word .docx or printable PDF, with no account, no sign-up and nothing uploaded. You can also download a .zip of all 87 templates at once.'],
       ['Can I edit the templates in Word?', 'Yes. Every template downloads as a standard .docx file you can edit in Microsoft Word, Google Docs, LibreOffice or Pages. Answers you fill in online are merged into the Word document so paragraphs, dates and signature blocks are already in place.'],
       ['Do I need to sign up or give my email?', 'No. Clausery does not ask for an email address, password or credit card to download or fill in a template. Everything runs in your browser and documents save to your own device.'],
       ['Are these templates legal / can I sign them?', 'The templates are standard, editor-reviewed drafts covering the clauses most small businesses and freelancers use. They are not legal advice \u2014 have them reviewed by a lawyer for your jurisdiction before signing if the stakes are high.'],
@@ -879,7 +879,7 @@ ${hubCta(rel, 'app/#/start/invoice', 'Make an invoice, free')}
       <p class="lead">${esc(t.intro)}</p>
       <div class="actions" style="display:flex;gap:.75rem;flex-wrap:wrap;margin:1.1rem 0 .5rem">
         <a class="btn btn-primary btn-lg" href="${rel}app/#/start/${t.slug}">Fill it in now, free <span class="arr">→</span></a>
-        <a class="btn btn-lg" href="${rel}samples/${t.file}" download>Download Word</a>
+        <a class="btn btn-lg" href="${rel}samples/${t.file}" download>Download Blank Word File (.docx)</a>
       </div>
       <div class="tpl-meta">
         <span>No signup · no card</span><span>Editable .docx</span><span>Nothing uploaded</span>

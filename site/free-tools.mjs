@@ -73,15 +73,15 @@ const TOOL_FAQ = [
 // widget at about 520px wide and up, so a narrow column shows a scrollbar and a wide one some space below.
 // Contextual sticky CTA per calculator: primary links to the most relevant document.
 const STICKY = {
-  'amount-in-words':    { href: '${rel}app/',                                         label: 'Open Clausery, free' },
-  'deadline-calculator':{ href: '${rel}app/',                                         label: 'Open Clausery, free' },
+  'amount-in-words':    { href: '${rel}app/#/start/payment-receipt',                  label: 'Add this amount to a receipt, free' },
+  'deadline-calculator':{ href: '${rel}app/#/start/two-weeks-notice-letter',          label: 'Add this date to a notice, free' },
   'invoice-due-date':   { href: '${rel}app/#/start/invoice',                          label: 'Make an invoice, free' },
-  'late-payment-interest':{ href:'${rel}app/#/start/invoice',                         label: 'Make an invoice, free' },
+  'late-payment-interest':{ href:'${rel}app/#/start/payment-demand-letter',           label: 'Generate a payment demand letter, free' },
   'freelance-rate':     { href: '${rel}app/#/start/independent-contractor-agreement', label: 'Start a contract, free' },
   'loan-repayment':     { href: '${rel}app/#/start/promissory-note',                  label: 'Make a promissory note, free' },
   'sales-commission':   { href: '${rel}app/#/start/sales-commission-agreement',       label: 'Start a commission agreement, free' },
   'prorated-rent':      { href: '${rel}app/#/start/residential-lease-agreement',      label: 'Start a lease, free' },
-  'template-checker':   { href: '${rel}app/',                                         label: 'Open Clausery, free' },
+  'template-checker':   { href: '${rel}app/#/start/independent-contractor-agreement', label: 'Start from a clean template, free' },
 };
 
 const stickyCta = (slug, rel) => {
