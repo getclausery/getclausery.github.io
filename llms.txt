@@ -36,7 +36,7 @@ Key facts:
 - [Getting started](https://getclausery.github.io/docs/): Install nothing, sign up for nothing: tag a Word template, drop it into Clausery, answer the questions, download the document.
 
 ## Free Word templates
-- [Free Word Templates | PDF & Docx (No Signup)](https://getclausery.github.io/templates/): 87 free Word templates you can fill in online and download as printable PDF or editable .docx — invoices, quotes, receipts, NDAs, contracts, employment letters, lease agreements and landlord forms. No account, no card, nothing uploaded.
+- [Free Editable Word Templates | PDF & Docx (No Signup)](https://getclausery.github.io/templates/): 87 free Word templates you can fill in online and download as printable PDF or editable .docx — invoices, quotes, receipts, NDAs, contracts, employment letters, lease agreements and landlord forms. No account, no card, nothing uploaded.
 - [Freelance Contract | Free Agreement (Word/PDF)](https://getclausery.github.io/templates/freelance-contract.html): Free freelance contract template for designers, writers, developers and consultants. Covers scope, fee, IP, revisions and termination. Download as Word or PDF.
 - [Independent Contractor Agreement (2026)](https://getclausery.github.io/templates/independent-contractor-template.html): Free independent contractor agreement template for Word: scope, pay, IP, confidentiality and termination. Fill in online and download.
 - [Promissory Note Template | Free Word/PDF (2026)](https://getclausery.github.io/templates/promissory-note-template.html): Free promissory note template: loan amount, repayment schedule, interest and co-signer. Fill in online, download as Word/PDF.
