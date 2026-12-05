@@ -837,7 +837,7 @@
  },
  "templates/": {
   "date": "2026-12-05",
-  "hash": "656b4b0ae0b97a0c"
+  "hash": "de1ebc1760724422"
  },
  "templates/bill-of-sale-template.html": {
   "date": "2026-11-23",
@@ -853,7 +853,7 @@
  },
  "templates/board-resolution.html": {
   "date": "2026-12-05",
-  "hash": "aa024aedd06d9713"
+  "hash": "462aef71ea298d5d"
  },
  "templates/business-sale-nda-template.html": {
   "date": "2026-11-23",
@@ -941,7 +941,7 @@
  },
  "templates/contractor-nda.html": {
   "date": "2026-12-05",
-  "hash": "a3f68a0411071310"
+  "hash": "87e46aed5a2baa18"
  },
  "templates/credit-note-template.html": {
   "date": "2026-11-23",
@@ -1069,7 +1069,7 @@
  },
  "templates/hold-harmless-agreement.html": {
   "date": "2026-12-05",
-  "hash": "8c766d55716215fc"
+  "hash": "6b50a78c2b24c2fe"
  },
  "templates/independent-contractor-agreement.html": {
   "date": "2026-12-05",
@@ -1185,7 +1185,7 @@
  },
  "templates/mutual-nda.html": {
   "date": "2026-12-05",
-  "hash": "df7292ab853d420b"
+  "hash": "5d3d30b0b1528c2b"
  },
  "templates/nanny-contract-template.html": {
   "date": "2026-11-23",
@@ -1273,7 +1273,7 @@
  },
  "templates/payment-reminder-letter.html": {
   "date": "2026-12-05",
-  "hash": "23d7d9187611efe8"
+  "hash": "e4247c809dbb8e56"
  },
  "templates/performance-improvement-plan-template.html": {
   "date": "2026-11-23",
@@ -1481,7 +1481,7 @@
  },
  "templates/severance-agreement.html": {
   "date": "2026-12-05",
-  "hash": "ad39023128cd8891"
+  "hash": "f070e6ff08b2aafa"
  },
  "templates/social-media-management-contract-template.html": {
   "date": "2026-11-23",
