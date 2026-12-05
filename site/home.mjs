@@ -35,7 +35,7 @@ const HOME_FAQ = [
 ];
 
 export const pages = [{
-  path: '', title: 'Clausery — Free Word Invoices, Contracts & NDAs',
+  path: '', title: 'Clausery — Free Editable Word Invoices, Contracts & NDAs',
   ogImage: 'assets/og/home.png',
   description: `Create free Word invoice templates, quotes, receipts, contracts and NDAs online. Download editable .docx files — no account, nothing uploaded. Open source, runs in your browser.`,
   extraHead: `<link rel="prefetch" href="./app/" as="document">
