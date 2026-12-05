@@ -11,6 +11,15 @@
   <updated>2026-11-18T00:00:00Z</updated>
   <author><name>Clausery editors</name><uri>https://getclausery.github.io/about/</uri><email>getclausery@gmail.com</email></author>
   <entry>
+    <title>Clausery v2.247.0 — Vertical page fixes: capitalised the For HR teams eyebrow heading on audience pages, and added Team plan ($49/month, five seats) framing to the law-firms and hr-teams cost answers so firms and HR teams see the right plan for shared templates.</title>
+    <link rel="alternate" type="text/html" href="https://getclausery.github.io/changelog.html#v2-247-0"/>
+    <id>https://getclausery.github.io/changelog.html#v2-247-0</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <author><name>Clausery editors</name><uri>https://getclausery.github.io/about/</uri><email>getclausery@gmail.com</email></author>
+    <summary>Vertical page fixes: capitalised the For HR teams eyebrow heading on audience pages, and added Team plan ($49/month, five seats) framing to the law-firms and hr-teams cost answers so firms and HR teams see the right plan for shared templates.</summary>
+  </entry>
+  <entry>
     <title>Clausery v2.246.0 — SERP conversion-leak fixes: retargeted free-tool sticky CTAs to the relevant invoice/receipt/notice/contract templates; clarified tagged-template download as "Download Blank Word File (.docx)"; relocated dev/build jargon out of the About and security docs (enterprise keygen guidance moved to the self-hosting context); anchored the AGPL open-source license to paid pricing/checkout so the free core and paid plans are distinct.</title>
     <link rel="alternate" type="text/html" href="https://getclausery.github.io/changelog.html#v2-246-0"/>
     <id>https://getclausery.github.io/changelog.html#v2-246-0</id>
