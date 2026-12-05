@@ -5,7 +5,7 @@ import { TRIAL_DAYS, REFUND_DAYS } from '../app/config.js';
 // with the HTML changelog below. Date format is "D MMMM YYYY" (English, UTC). summary is a one-line
 // description used as the Atom entry title and summary.
 export const releases = [
-  {"version":"2.245.0","date":"18 October 2026","summary":"Monetization and conversion: removed contradictory \"checkout not open yet\" copy now that Lemon Squeezy checkout is live; removed unverified anonymous testimonials; broadened homepage title and H1 from invoice-only to full document generator (invoices, contracts, NDAs); updated meta description accordingly."},
+  {"version":"2.245.0","date":"18 October 2026","summary":"Monetization and conversion: removed contradictory \"checkout not open yet\" copy now that Lemon Squeezy checkout is live; removed unverified anonymous testimonials; broadened homepage title and H1 from invoice-only to full document generator (invoices, contracts, NDAs); added Lifetime Pro one-time tier ($99) to pricing page; updated meta description accordingly."},
   {"version":"2.244.0","date":"18 October 2026","summary":"Schema: breadcrumb and image structured data zero errors, FAQ visibility fixed on invoice-templates, best-legal-compliance-tools and templates hub pages; CollectionPage ItemList on legal roundup page."},
   {"version":"2.243.0","date":"18 October 2026","summary":"Visibility: buyer-question pages, CollectionPage + Review schema, header/footer/guide/internal links to the roundup page."},
   {"version":"2.242.0","date":"18 October 2026","summary":"Fixed calculator-to-invoice handoff, including zero values, currency and invalid deposits."},

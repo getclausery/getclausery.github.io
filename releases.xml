@@ -11,6 +11,24 @@
   <updated>2026-11-18T00:00:00Z</updated>
   <author><name>Clausery editors</name><uri>https://getclausery.github.io/about/</uri><email>getclausery@gmail.com</email></author>
   <entry>
+    <title>Clausery v2.245.0 — Monetization and conversion: removed contradictory "checkout not open yet" copy now that Lemon Squeezy checkout is live; removed unverified anonymous testimonials; broadened homepage title and H1 from invoice-only to full document generator (invoices, contracts, NDAs); added Lifetime Pro one-time tier ($99) to pricing page; updated meta description accordingly.</title>
+    <link rel="alternate" type="text/html" href="https://getclausery.github.io/changelog.html#v2-245-0"/>
+    <id>https://getclausery.github.io/changelog.html#v2-245-0</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <author><name>Clausery editors</name><uri>https://getclausery.github.io/about/</uri><email>getclausery@gmail.com</email></author>
+    <summary>Monetization and conversion: removed contradictory &quot;checkout not open yet&quot; copy now that Lemon Squeezy checkout is live; removed unverified anonymous testimonials; broadened homepage title and H1 from invoice-only to full document generator (invoices, contracts, NDAs); added Lifetime Pro one-time tier ($99) to pricing page; updated meta description accordingly.</summary>
+  </entry>
+  <entry>
+    <title>Clausery v2.244.0 — Schema: breadcrumb and image structured data zero errors, FAQ visibility fixed on invoice-templates, best-legal-compliance-tools and templates hub pages; CollectionPage ItemList on legal roundup page.</title>
+    <link rel="alternate" type="text/html" href="https://getclausery.github.io/changelog.html#v2-244-0"/>
+    <id>https://getclausery.github.io/changelog.html#v2-244-0</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <author><name>Clausery editors</name><uri>https://getclausery.github.io/about/</uri><email>getclausery@gmail.com</email></author>
+    <summary>Schema: breadcrumb and image structured data zero errors, FAQ visibility fixed on invoice-templates, best-legal-compliance-tools and templates hub pages; CollectionPage ItemList on legal roundup page.</summary>
+  </entry>
+  <entry>
     <title>Clausery v2.243.0 — Visibility: buyer-question pages, CollectionPage + Review schema, header/footer/guide/internal links to the roundup page.</title>
     <link rel="alternate" type="text/html" href="https://getclausery.github.io/changelog.html#v2-243-0"/>
     <id>https://getclausery.github.io/changelog.html#v2-243-0</id>

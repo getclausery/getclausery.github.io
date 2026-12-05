@@ -1,7 +1,7 @@
 {
  "": {
-  "date": "2026-11-30",
-  "hash": "49bb3cbbc5ffc46a"
+  "date": "2026-12-05",
+  "hash": "7de1308979355f0d"
  },
  ".well-known/change-password": {
   "date": "2026-11-23",
@@ -804,8 +804,8 @@
   "hash": "90b6c4d2cfcaebf9"
  },
  "pricing/": {
-  "date": "2026-11-30",
-  "hash": "9acd6bb6ba6e38ef"
+  "date": "2026-12-05",
+  "hash": "3610e1720e75b523"
  },
  "receipts/cash-receipt.html": {
   "date": "2026-11-23",

@@ -16,8 +16,8 @@ const buy = (plan, name, cls) => {
     ? `<a class="${cls}" href="${CHECKOUT_URLS[plan]}" rel="noopener" data-checkout="${plan}">${label}</a>`
     : `<a class="${cls}" href="${keyRequestUrl(name)}" data-checkout="${plan}">Request a ${name} key</a>`;
 };
-// The one-time Pro purchase is offered only once its checkout link exists (see CHECKOUT_URLS in app/config.js).
-const LIFETIME = !!CHECKOUT_URLS.lifetime;
+// The one-time Pro purchase is offered once its price is configured (see PRICES.lifetime in app/config.js).
+const LIFETIME = !!PRICES.lifetime;
 
 // Questions shown at the foot of the page and published as FAQPage data.
 const FAQ = [

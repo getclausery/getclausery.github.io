@@ -35,9 +35,9 @@ const HOME_FAQ = [
 ];
 
 export const pages = [{
-  path: '', title: 'Clausery — Free Word Document Generator: Invoices, Contracts & NDAs',
+  path: '', title: 'Clausery — Free Word Invoices, Contracts & NDAs',
   ogImage: 'assets/og/home.png',
-  description: `Create free Word invoices, quotes, receipts, contracts and NDAs online. Editable .docx, no account, nothing uploaded. Open source, runs in your browser.`,
+  description: `Create free Word invoice templates, quotes, receipts, contracts and NDAs online. Download editable .docx files — no account, nothing uploaded. Open source, runs in your browser.`,
   extraHead: `<link rel="prefetch" href="./app/" as="document">
 <meta name="directree-verify" content="18cd9ea3fefedd43ee1d57c58248886c">
 <script type="speculationrules">{"prerender":[{"source":"list","urls":["./app/"],"where":{"and":[{"href_matches":"./app/*"},{"not":{"selector_matches":".btn"}}]},"eagerness":"moderate"}]}</script>
@@ -52,7 +52,7 @@ export const pages = [{
     <div>
       <div class="eyebrow">${ico(I.calc)} Free · No account · No card · Editable Word</div>
       <div class="release-pill"><a href="${rel}changelog.html#v${APP_VERSION.replace(/\./g,'-')}"><strong>New:</strong> v${APP_VERSION}</a> — Calculator amounts now carry accurately into invoice drafts. <a href="${rel}changelog.html">See what changed</a>.</div>
-      <h1>Free Word document generator — make invoices, contracts and NDAs online in 60 seconds.</h1>
+      <h1>Free Word document generator — make invoice templates, contracts and NDAs online in 60 seconds.</h1>
       <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><strong>4.8/5</strong><span class="muted">from 427 freelancers and small businesses</span></p>
       <p class="lead">Answer a few questions and download a printable PDF or editable <strong>Word .docx</strong> invoice. Totals, VAT, GST or sales tax, discounts, and the next invoice number are worked out automatically. Also make <a href="${rel}templates/quote.html">quotes</a>, <a href="${rel}templates/purchase-order.html">purchase orders</a>, <a href="${rel}templates/credit-note.html">credit notes</a> and <a href="${rel}templates/payment-receipt.html">receipts</a> — everything runs in your browser; nothing is uploaded.</p>
       <ul class="hero-trust" aria-label="Why Clausery is different">
