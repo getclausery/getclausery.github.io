@@ -11,6 +11,15 @@
   <updated>2026-11-18T00:00:00Z</updated>
   <author><name>Clausery editors</name><uri>https://getclausery.github.io/about/</uri><email>getclausery@gmail.com</email></author>
   <entry>
+    <title>Clausery v2.246.0 — SERP conversion-leak fixes: retargeted free-tool sticky CTAs to the relevant invoice/receipt/notice/contract templates; clarified tagged-template download as "Download Blank Word File (.docx)"; relocated dev/build jargon out of the About and security docs (enterprise keygen guidance moved to the self-hosting context); anchored the AGPL open-source license to paid pricing/checkout so the free core and paid plans are distinct.</title>
+    <link rel="alternate" type="text/html" href="https://getclausery.github.io/changelog.html#v2-246-0"/>
+    <id>https://getclausery.github.io/changelog.html#v2-246-0</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <author><name>Clausery editors</name><uri>https://getclausery.github.io/about/</uri><email>getclausery@gmail.com</email></author>
+    <summary>SERP conversion-leak fixes: retargeted free-tool sticky CTAs to the relevant invoice/receipt/notice/contract templates; clarified tagged-template download as &quot;Download Blank Word File (.docx)&quot;; relocated dev/build jargon out of the About and security docs (enterprise keygen guidance moved to the self-hosting context); anchored the AGPL open-source license to paid pricing/checkout so the free core and paid plans are distinct.</summary>
+  </entry>
+  <entry>
     <title>Clausery v2.245.0 — Monetization and conversion: removed contradictory "checkout not open yet" copy now that Lemon Squeezy checkout is live; removed unverified anonymous testimonials; broadened homepage title and H1 from invoice-only to full document generator (invoices, contracts, NDAs); added Lifetime Pro one-time tier ($99) to pricing page; updated meta description accordingly.</title>
     <link rel="alternate" type="text/html" href="https://getclausery.github.io/changelog.html#v2-245-0"/>
     <id>https://getclausery.github.io/changelog.html#v2-245-0</id>

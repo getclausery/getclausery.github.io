@@ -359,7 +359,7 @@ Referrer-Policy: no-referrer
 Permissions-Policy: camera=(), microphone=(), geolocation=()
 Cache-Control: no-cache   (for HTML; long max-age for vendor/ and assets/)</code></pre>
 <h2>Licensing your deployment</h2>
-<p>To issue your own license keys (Enterprise), generate a key pair with <code>npm run license -- keygen</code>, put the public key in <code>app/config.js</code> and keep the private key offline. Issue keys with <code>npm run license -- issue</code>. The app then accepts only keys signed by you. Set <code>LICENSE_SERVICE.api</code> to an empty string in the same file so the app never accepts or checks online keys; the headers above already leave the license service out of <code>connect-src</code>.</p>
+<p>Enterprise deployments can issue their own offline license keys: generate a signing key pair, add the public key to the app configuration and keep the private key offline. The app then accepts only keys signed by that pair, and no online license check is performed. See the <a href="${rel}self-hosting/">self-hosting page</a> for commercial licensing and rebranding, or <a href="${REPO_URL}" rel="noopener">clone the repository</a> for the full deployment guide.</p>
 <h2>Updating</h2>
 <p>Replace the folder with a tested release. Its service worker version changes with each release and users are prompted to reload. User data is in their browsers, not in the static folder; preserve a workspace backup and test your own templates before rolling out an update. Moving files to a different origin does not move the old browser workspace.</p>
 <h2>GitHub Pages</h2>

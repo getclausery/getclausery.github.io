@@ -879,7 +879,7 @@ ${hubCta(rel, 'app/#/start/invoice', 'Make an invoice, free')}
       <p class="lead">${esc(t.intro)}</p>
       <div class="actions" style="display:flex;gap:.75rem;flex-wrap:wrap;margin:1.1rem 0 .5rem">
         <a class="btn btn-primary btn-lg" href="${rel}app/#/start/${t.slug}">Fill it in now, free <span class="arr">→</span></a>
-        <a class="btn btn-lg" href="${rel}samples/${t.file}" download>Download Word</a>
+        <a class="btn btn-lg" href="${rel}samples/${t.file}" download>Download Blank Word File (.docx)</a>
       </div>
       <div class="tpl-meta">
         <span>No signup · no card</span><span>Editable .docx</span><span>Nothing uploaded</span>
