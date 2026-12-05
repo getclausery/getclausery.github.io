@@ -13,6 +13,7 @@ const PRECACHE = [
   'app/',
   'app/config.js',
   'app/index.html',
+  'app/lib/api-client.js',
   'app/lib/backup.js',
   'app/lib/bulk.js',
   'app/lib/copyguard.js',

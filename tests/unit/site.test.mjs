@@ -175,7 +175,7 @@ test('pricing states the free trial, the guarantee and the Free plan credit line
   // the one-time purchase appears only once its checkout link exists
   assert.equal(/data-checkout="lifetime"|Lifetime Pro/.test(pricing), Boolean(CHECKOUT_URLS.lifetime));
   const offers = ld(pricing).find((x) => x['@type'] === 'SoftwareApplication').offers.map((o) => o.price);
-  assert.deepEqual(offers, ['0', String(PRICES.pro), String(PRICES.proYearly), ...(CHECKOUT_URLS.lifetime ? [String(PRICES.lifetime)] : []), String(PRICES.team)]);
+  assert.deepEqual(offers, ['0', String(PRICES.pro), String(PRICES.proYearly), ...(CHECKOUT_URLS.lifetime ? [String(PRICES.lifetime)] : []), String(PRICES.team), String(PRICES.api)]);
 });
 
 test('the terms carry the money-back guarantee and the trial, and do not forbid editing generated documents', async () => {
