@@ -188,15 +188,6 @@ ${LIFETIME ? `    <div class="feature lifetime" id="lifetime">
       <li>${ONLINE_KEYS ? '<strong>Select Open Clausery</strong> after payment or in your receipt email. Your plan activates automatically and the app opens, ready to use. No separate account or key to copy.' : '<strong>Paste the key</strong> in the app under Settings → Advanced activation. The key is verified offline with a cryptographic signature; the app never contacts a license server.'}</li>
       <li><strong>Start making documents.</strong> ${ONLINE_KEYS ? 'For another device, use the receipt button there. Renewals apply automatically; manage billing or cancel from app Settings. Keep the receipt access link private. For a change between Pro and Team or more seats, contact us.' : 'Keep the key somewhere safe; it is your proof of purchase.'}</li>
     </ol>
-    <div${CHECKOUT ? ' hidden' : ''} data-when-no-checkout>
-      <p>Online checkout is not open yet, so keys are issued on request:</p>
-      <ol>
-        <li><strong>Email ${CONTACT_EMAIL}</strong>. Say which plan you want and how many people will use it. No account is needed.</li>
-        <li><strong>We reply by email</strong> with how to pay and send the key.</li>
-        <li><strong>Paste the key</strong> in the app under Settings → License. An offline key is verified with a cryptographic signature entirely on this device.</li>
-      </ol>
-      <p><a class="btn btn-primary" href="${KEY_REQUEST_URL}">Request a key by email</a> <span class="small muted">or write to ${CONTACT_EMAIL}</span></p>
-    </div>
     <p id="try-first">Not sure yet? <a href="${rel}app/#/trial">Start the ${TRIAL_DAYS}-day free trial</a> in the app first: it unlocks every Pro feature in your browser with no card and no account, then simply ends.</p>
     <p class="small muted">Every template in the <a href="${rel}templates/">free library</a> stays free on every plan, with unlimited documents.</p>
   </div>
