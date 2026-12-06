@@ -20,6 +20,7 @@ const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 const DATA_DIR = process.env.API_DATA_DIR || join(process.cwd(), 'server/data');
 const KEYS_FILE = join(DATA_DIR, 'api-keys.json');
 const USAGE_FILE = join(DATA_DIR, 'usage.json');
+const FUNNEL_FILE = join(DATA_DIR, 'funnel-events.json');
 
 mkdirSync(DATA_DIR, { recursive: true });
 
@@ -32,9 +33,11 @@ function writeJson(file, data) { writeFileSync(file, JSON.stringify(data, null, 
 
 let keys = readJson(KEYS_FILE, {});        // keyId -> { plan, name, createdAt, rendersThisMonth, _month }
 let usage = readJson(USAGE_FILE, {});     // YYYY-MM -> { renders, byKey: { keyId: n } }
+let funnelEvents = readJson(FUNNEL_FILE, { events: [] }); // { events: [{type, value, date, source}] }
 
 function saveKeys() { writeJson(KEYS_FILE, keys); }
 function saveUsage() { writeJson(USAGE_FILE, usage); }
+function saveFunnel() { writeJson(FUNNEL_FILE, funnelEvents); }
 
 /* Reset monthly quotas at the start of a new month. */
 function rotateMonth() {
@@ -141,6 +144,22 @@ app.post('/api/render', authenticate, async (req, res) => {
   res.setHeader('Content-Disposition', `attachment; filename="${outName}"`);
   res.setHeader('X-Clausery-Renders-This-Month', String(record.rendersThisMonth));
   res.send(Buffer.from(rendered));
+});
+
+/* Funnel event webhook — records trial_start, paid_close, site_visit, etc.
+   Called by the frontend (app/main.js) and by automation tools.
+   No auth required — events are append-only and idempotent by (type, date, source). */
+app.post('/api/funnel', (req, res) => {
+  const { type, value = 1, date, source = 'web', label } = req.body || {};
+  if (!type) return res.status(400).json({ error: 'type is required' });
+  const d = date || new Date().toISOString().slice(0, 10);
+  // Idempotency: don't duplicate identical events same day/source
+  const exists = funnelEvents.events.some((e) => e.type === type && e.date === d && e.source === source);
+  if (!exists) {
+    funnelEvents.events.push({ type, value: Number(value), date: d, source, label: label || '', recordedAt: new Date().toISOString() });
+    saveFunnel();
+  }
+  res.json({ ok: true, recorded: !exists, total: funnelEvents.events.length });
 });
 
 /* Usage report (authenticated) */

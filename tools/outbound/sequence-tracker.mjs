@@ -16,6 +16,9 @@ function readJson(file) {
 function today() { return new Date().toISOString().slice(0, 10); }
 
 async function main() {
+  const args = process.argv.slice(2);
+  const checkReplies = args.includes('--check-replies');
+
   const data = readJson(PROSPECTS_FILE);
   const log = readJson(SENT_LOG);
   const sent = log.sent || [];
@@ -96,6 +99,28 @@ async function main() {
   const recent = sent.slice(-10);
   for (const s of recent) {
     console.log(`  ${s.sent_at} | Touch ${s.touch} | ${s.email} | ${s.subject}`);
+  }
+
+  // Reply check: prospects sent to but not yet marked replied/converted
+  if (checkReplies) {
+    const unreplied = data.prospects.filter((p) => !p.replied && !p.converted && p.status === 'contacted');
+    console.log('');
+    console.log('--- REPLY CHECK (prospects awaiting response) ---');
+    if (unreplied.length === 0) {
+      console.log('No prospects awaiting response.');
+    } else {
+      for (const p of unreplied) {
+        const lastSend = sent
+          .filter((s) => s.prospect_id === p.id)
+          .sort((a, b) => (a.sent_at || '') < (b.sent_at || '') ? 1 : -1)[0];
+        console.log(`  ${p.email} (${p.company}) — last touch ${lastSend?.touch || '?'} on ${lastSend?.sent_at || 'unknown'}`);
+      }
+      console.log('');
+      console.log('To check for replies via Gmail:');
+      console.log('  1. Run: gmail.list_messages with q="from:' + unreplied.map((p) => p.email.split('@')[1]).join(' OR from:') + '"');
+      console.log('  2. Mark replied prospects: update tools/outbound/prospects.json (replied: true)');
+      console.log('  3. Record replies: node tools/funnel/trial-tracker.mjs --event outbound_reply --value <n>');
+    }
   }
 }
 

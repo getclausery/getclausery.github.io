@@ -3,6 +3,8 @@ keys/
 server/data/
 tools/outbound/outbox/
 tools/content/out/
+tools/automation/daemon.log
+tools/automation/daemon-state.json
 test-results/
 playwright-report/
 .playwright/
