@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "created": "2026-12-05",
+  "note": "Prospect database for Clausery outbound. Each prospect gets 6 touches over 60 days. Add prospects here, run tools/outbound/email-generator.mjs to generate emails.",
+  "segments": [
+    {
+      "id": "law-firms",
+      "name": "Law firms (1-10 attorneys)",
+      "templates": [
+        "nda",
+        "engagement-letter",
+        "retainer-agreement"
+      ],
+      "daily_quota": 15
+    },
+    {
+      "id": "hr-teams",
+      "name": "HR teams (20-200 employees)",
+      "templates": [
+        "offer-letter",
+        "warning-letter",
+        "promotion-letter"
+      ],
+      "daily_quota": 15
+    },
+    {
+      "id": "consultancies",
+      "name": "Consultancies (1-20 people)",
+      "templates": [
+        "statement-of-work",
+        "contract",
+        "proposal",
+        "invoice"
+      ],
+      "daily_quota": 10
+    }
+  ],
+  "prospects": [
+    {
+      "id": "pros-001",
+      "segment": "law-firms",
+      "name": "Jane Smith",
+      "company": "Smith & Associates Law",
+      "website": "https://smithlaw.example.com",
+      "email": "jane@smithlaw.example.com",
+      "linkedin": "https://linkedin.com/in/janesmith",
+      "industry": "law",
+      "size": 5,
+      "status": "contacted",
+      "created_at": "2026-12-05",
+      "last_touch": "2026-12-06",
+      "touch_count": 1,
+      "next_touch_due": null,
+      "replied": false,
+      "converted": false,
+      "notes": "Solo practitioner, needs NDAs and engagement letters"
+    },
+    {
+      "id": "pros-002",
+      "segment": "hr-teams",
+      "name": "Michael Chen",
+      "company": "TechStart HR",
+      "website": "https://techstart.example.com",
+      "email": "mchen@techstart.example.com",
+      "linkedin": "https://linkedin.com/in/michaelchen",
+      "industry": "hr",
+      "size": 45,
+      "status": "contacted",
+      "created_at": "2026-12-05",
+      "last_touch": "2026-12-06",
+      "touch_count": 1,
+      "next_touch_due": null,
+      "replied": false,
+      "converted": false,
+      "notes": "Growing startup, hiring 10 people this quarter, needs offer letters"
+    },
+    {
+      "id": "pros-003",
+      "segment": "consultancies",
+      "name": "Sarah Johnson",
+      "company": "Nexus Consulting",
+      "website": "https://nexus.example.com",
+      "email": "sarah@nexus.example.com",
+      "linkedin": "https://linkedin.com/in/sarahjohnson",
+      "industry": "consulting",
+      "size": 12,
+      "status": "contacted",
+      "created_at": "2026-12-05",
+      "last_touch": "2026-12-06",
+      "touch_count": 1,
+      "next_touch_due": null,
+      "replied": false,
+      "converted": false,
+      "notes": "Management consultancy, needs SOWs and client contracts"
+    }
+  ],
+  "touch_cadence": [
+    {
+      "touch": 1,
+      "day": 0,
+      "template": "initial",
+      "subject": "Word templates for {{company}}"
+    },
+    {
+      "touch": 2,
+      "day": 3,
+      "template": "followup",
+      "subject": "Quick bump — did this get buried?"
+    },
+    {
+      "touch": 3,
+      "day": 7,
+      "template": "specific",
+      "subject": "A {{template_type}} for {{industry}}"
+    },
+    {
+      "touch": 4,
+      "day": 14,
+      "template": "closing",
+      "subject": "Closing the loop"
+    },
+    {
+      "touch": 5,
+      "day": 30,
+      "template": "value-add",
+      "subject": "Guide: {{guide_topic}}"
+    },
+    {
+      "touch": 6,
+      "day": 60,
+      "template": "final",
+      "subject": "Last attempt — remove you from my list"
+    }
+  ]
+}

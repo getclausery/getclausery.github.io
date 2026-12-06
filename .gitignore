@@ -1,6 +1,8 @@
 node_modules
 keys/
 server/data/
+tools/outbound/outbox/
+tools/content/out/
 test-results/
 playwright-report/
 .playwright/
