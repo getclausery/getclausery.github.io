@@ -598,8 +598,8 @@ for (const p of pages) {
       href += '.html';
       return href;
     };
-    const prevHtml = prev ? `<a class="prevnext prev" href="${relFor(prev)}" rel="prev"><span class="small muted">← Previous</span><strong>${esc(titleFor(prev))}</strong></a>` : '<span aria-hidden="true"></span>';
-    const nextHtml = next ? `<a class="prevnext next" href="${relFor(next)}" rel="next"><span class="small muted">Next →</span><strong>${esc(titleFor(next))}</strong></a>` : '<span aria-hidden="true"></span>';
+    const prevHtml = prev ? `<a class="prevnext prev" href="${relFor(prev)}" rel="prev"><span class="small muted">← Previous</span> <strong>${esc(titleFor(prev))}</strong></a>` : '<span aria-hidden="true"></span>';
+    const nextHtml = next ? `<a class="prevnext next" href="${relFor(next)}" rel="next"><span class="small muted">Next →</span> <strong>${esc(titleFor(next))}</strong></a>` : '<span aria-hidden="true"></span>';
     const pnav = `<div class="wrap" style="max-width:46rem"><nav class="prevnext-nav" aria-label="Previous and next pages" style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between"><style>.prevnext{min-height:44px;padding:.85rem 1rem;border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;color:inherit;background:var(--surface);flex:1 1 13rem;min-width:0;max-width:22rem;transition:border-color .15s;display:inline-flex;flex-direction:column;justify-content:center}.prevnext:hover{border-color:var(--accent)}.prevnext .small{display:block}.prevnext strong{display:block;margin-top:.15rem;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prevnext.next{text-align:right}</style>${prevHtml}${nextHtml}</nav></div>`;
     html = html.replace('</main>', pnav + '</main>');
   }
@@ -770,6 +770,8 @@ console.log(`wrote search-index.json (${Buffer.byteLength(searchJson)} bytes, ${
 // Keep only pages that still exist, in a stable order, so the file diffs cleanly.
 const live = new Set(pages.filter((p) => p.layout !== 'embed').map((p) => p.path));
 live.add('sitemap/');
+// Static HTML pages in docs/ that aren't built from site/*.mjs modules
+live.add('docs/api.html');
 if (!dates['sitemap/']) dates['sitemap/'] = { date: today, hash: '0000000000000001' };
 writeFileSync(DATES_FILE, JSON.stringify(Object.fromEntries(Object.keys(dates).filter((k) => live.has(k)).sort().map((k) => [k, dates[k]])), null, 1) + '\n');
 console.log(`wrote ${DATES_FILE}`);

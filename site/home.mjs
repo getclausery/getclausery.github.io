@@ -271,7 +271,7 @@ ${SMALL_BUSINESS.map(([slug, name, what]) => `      <div class="feature"><h3><a 
       <div><h3>Guides</h3>${linkList(pick(GUIDES, POPULAR_GUIDES, 'guide').map((g) => [`${rel}guides/${g.slug}.html`, g.title]))}</div>
       <div><h3>Free calculators</h3>${linkList(TOOLS.map((t) => [`${rel}free-tools/${t.slug}.html`, t.name]))}</div>
     </div>
-    <p style="margin-top:1.25rem"><a href="${rel}templates/">See all ${LIB.length} free templates →</a> &nbsp;·&nbsp; <a href="${rel}samples/${PACK_FILE}" download>Download them all (.zip) →</a> &nbsp;·&nbsp; <a href="${rel}clauses/">Contract clauses explained →</a> &nbsp;·&nbsp; <a href="${rel}guides/">All guides →</a></p>
+    <p style="margin-top:1.25rem"><a href="${rel}templates/">See all ${LIB.length} free templates →</a> &nbsp;·&nbsp; <a href="${rel}app/#/trial" class="btn btn-primary">Start 14-day Pro trial →</a> &nbsp;·&nbsp; <a href="${rel}clauses/">Contract clauses explained →</a> &nbsp;·&nbsp; <a href="${rel}guides/">All guides →</a></p>
   </div>
 </section>
 
