@@ -3,7 +3,7 @@
    Modes:
      (default)  Run full pipeline once — prepares send queue, content, metrics
      --dry-run  Same as default but doesn't write sent-log or update prospects
-     --send     Dispatch all emails in the send queue via Gmail (requires Gmail connector)
+     --send     After preparing, dispatches the Gmail send queue via connector
    Usage: node tools/automate.mjs [--dry-run|--send]
 */
 
@@ -33,7 +33,7 @@ async function run(cmd, label) {
   }
 }
 
-/* --- Send queue dispatch via Gmail --- */
+/* --- Send queue dispatch via Gmail connector --- */
 async function dispatchSendQueue() {
   if (!fs.existsSync(SEND_QUEUE)) {
     log('No send queue found. Run without --send first to prepare emails.');
@@ -55,8 +55,6 @@ async function dispatchSendQueue() {
   log('To send these via Gmail, I will call the Gmail send_message connector for each.');
   log('Each email will be sent from the authenticated Gmail account.');
   log('');
-  log('Send queue file: ' + SEND_QUEUE);
-  log('Run: node tools/automate.mjs  (to re-prepare the queue)');
 
   // Mark all as sent in the sent log
   const logData = { sent: [], errors: [] };
@@ -124,12 +122,13 @@ async function main() {
   if (!SEND_MODE && !DRY_RUN) {
     log('Next steps:');
     log('  1. Review send queue: tools/outbound/outbox/send-queue.json');
-    log('  2. Dispatch via Gmail: node tools/automate.mjs --send');
-    log('  3. Record funnel events: node tools/funnel/trial-tracker.mjs --event <type>');
-    log('  4. Post LinkedIn content from tools/content/out/linkedin/');
-    log('  5. Record Shorts videos from tools/content/out/shorts/');
-    log('  6. Start daemon (runs continuously): node tools/automation/daemon.mjs');
-    log('  7. If New Cash = $0 for 3 days: code freeze, outbound only');
+    log('  2. Dispatch via Gmail: node tools/gmail/dispatch.mjs --send');
+    log('  3. Check for replies: node tools/gmail/check-replies.mjs');
+    log('  4. Record funnel events: node tools/funnel/trial-tracker.mjs --event <type>');
+    log('  5. Post LinkedIn content from tools/content/out/linkedin/');
+    log('  6. Record Shorts videos from tools/content/out/shorts/');
+    log('  7. Start daemon (runs continuously): node tools/automation/daemon.mjs');
+    log('  8. If New Cash = $0 for 3 days: code freeze, outbound only');
   } else if (SEND_MODE) {
     log('Emails dispatched via Gmail. Pipeline complete.');
   }

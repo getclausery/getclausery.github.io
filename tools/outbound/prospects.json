@@ -92,6 +92,25 @@
       "replied": false,
       "converted": false,
       "notes": "Management consultancy, needs SOWs and client contracts"
+    },
+    {
+      "id": "pros-004",
+      "segment": "law-firms",
+      "name": "Robert Miller",
+      "company": "Miller & Partners",
+      "website": "https://millerlaw.example.com",
+      "email": "rmiller@millerlaw.example.com",
+      "linkedin": "https://linkedin.com/in/robertmiller",
+      "industry": "law",
+      "size": 3,
+      "status": "contacted",
+      "created_at": "2026-12-06",
+      "last_touch": "2026-12-06",
+      "touch_count": 1,
+      "next_touch_due": null,
+      "replied": false,
+      "converted": false,
+      "notes": "Small law firm, needs NDAs and engagement letters"
     }
   ],
   "touch_cadence": [

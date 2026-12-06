@@ -5,6 +5,7 @@ tools/outbound/outbox/
 tools/content/out/
 tools/automation/daemon.log
 tools/automation/daemon-state.json
+tools/metrics/metrics.json
 test-results/
 playwright-report/
 .playwright/

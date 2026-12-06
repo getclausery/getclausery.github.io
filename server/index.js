@@ -162,6 +162,24 @@ app.post('/api/funnel', (req, res) => {
   res.json({ ok: true, recorded: !exists, total: funnelEvents.events.length });
 });
 
+/* Automation trigger endpoint — called by external systems or cron
+   to start the outbound + content + metrics pipeline. Returns immediately;
+   the pipeline runs asynchronously via the daemon or automate.mjs. */
+app.post('/api/automation/trigger', (req, res) => {
+  const { type = 'daily' } = req.body || {};
+  const event = {
+    type: 'automation_triggered',
+    value: 1,
+    date: new Date().toISOString().slice(0, 10),
+    source: 'webhook',
+    label: type,
+    recordedAt: new Date().toISOString()
+  };
+  funnelEvents.events.push(event);
+  saveFunnel();
+  res.json({ ok: true, triggered: type, pipeline: 'clausery-automation', event_id: event.recordedAt });
+});
+
 /* Usage report (authenticated) */
 app.get('/api/usage', authenticate, (req, res) => {
   const key = req.apiKey;
