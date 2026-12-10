@@ -1,5 +1,6 @@
 /* Clausery <https://getclausery.github.io> — (C) 2026 Clausery. AGPL-3.0-or-later WITH Clausery-Trademark-Exception.
    Automation daemon: runs the full outbound + content + metrics pipeline on a schedule.
+   SELF-HEALING: uncaught exceptions are caught and logged; the loop never stops.
    Start with: node tools/automation/daemon.mjs
    It loops forever, checking for due touches every hour, running strike triggers daily,
    and preparing the Gmail send queue. Works whether you're at the keyboard or not.
@@ -27,12 +28,15 @@ const CHECK_INTERVAL_MS = 60 * 60 * 1000;      // 1 hour between due-touch check
 const CONTENT_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 h between content generation
 const STRIKE_INTERVAL_MS = 24 * 60 * 60 * 1000;   // 24 h between strike checks
 const FUNNEL_SYNC_INTERVAL_MS = 30 * 60 * 1000;   // 30 min between funnel syncs
+const HEARTBEAT_INTERVAL_MS = 15 * 60 * 1000;     // 15 min heartbeat log
 
 const SEND_QUEUE = 'tools/outbound/outbox/send-queue.json';
 const DAEMON_LOG = 'tools/automation/daemon.log';
 const STATE_FILE = 'tools/automation/daemon-state.json';
 const FUNNEL_FILE = 'server/data/funnel-events.json';
 const METRICS_FILE = 'tools/metrics/metrics.json';
+
+let heartbeat = 0;
 
 function log(msg) {
   const ts = new Date().toISOString().slice(11, 19);
@@ -62,87 +66,112 @@ function run(cmd, label) {
   }
 }
 
-/* --- Pipeline steps --- */
-async function checkDueTouches() {
-  log('Checking for due outbound touches...');
-  run('node tools/outbound/sequence-tracker.mjs', 'Sequence tracker');
-  run(`node tools/outbound/email-generator.mjs --all`, 'Email generator — prepare send queue');
-
-  // Report send queue status
-  const queue = readJson(SEND_QUEUE, { total: 0, emails: [] });
-  if (queue.emails && queue.emails.length > 0) {
-    log(`📧 ${queue.emails.length} email(s) ready to send via Gmail:`);
-    for (const e of queue.emails) {
-      log(`   Touch ${e.touch} → ${e.email}: "${e.subject}"`);
-    }
-    log(`   Dispatch: node tools/gmail/dispatch.mjs --send`);
-  } else {
-    log('No emails due to send this cycle.');
-  }
-}
-
-async function generateContent() {
-  log('Generating content...');
-  run('node tools/content/shorts-generator.mjs', 'Shorts generator');
-  run('node tools/content/linkedin-generator.mjs', 'LinkedIn generator');
-}
-
-async function checkStrikes() {
-  log('Running strike trigger...');
-  run('node tools/metrics/strike-trigger.mjs', 'Strike trigger');
-}
-
-async function syncFunnelMetrics() {
-  log('Syncing funnel metrics from server...');
-  const funnel = readJson(FUNNEL_FILE, { events: [] });
-  const events = funnel.events || [];
-
-  if (events.length === 0) {
-    log('No new funnel events to sync.');
-    return;
-  }
-
-  // Count events by type for today
-  const todayStr = new Date().toISOString().slice(0, 10);
-  const todayEvents = events.filter((e) => e.date === todayStr);
-  const counts = {};
-  for (const e of todayEvents) {
-    counts[e.type] = (counts[e.type] || 0) + e.value;
-  }
-
-  let summary = '';
-  for (const [type, count] of Object.entries(counts)) {
-    summary += ` ${type}:${count}`;
-  }
-  log(`Synced ${todayEvents.length} funnel event(s) today:${summary}`);
-
-  // Record in metrics
-  const metrics = readJson(METRICS_FILE, { weeks: {} });
-  const wk = requireWeekKey(todayStr);
-  if (!metrics.weeks) metrics.weeks = {};
-  if (!metrics.weeks[wk]) metrics.weeks[wk] = {};
-
-  const w = metrics.weeks[wk];
-  if (counts.trial_start) w.trial_starts = (w.trial_starts || 0) + counts.trial_start;
-  if (counts.paid_close) {
-    w.paid_closes = (w.paid_closes || 0) + counts.paid_close;
-    w.new_cash = (w.new_cash || 0) + counts.paid_close * 19;
-  }
-  if (counts.site_visit) w.site_visits = (w.site_visits || 0) + counts.site_visit;
-  if (counts.app_open) w.app_opens = (w.app_opens || 0) + counts.app_open;
-  if (counts.outbound_sent) w.outbound_sent = (w.outbound_sent || 0) + counts.outbound_sent;
-  if (counts.outbound_reply) w.outbound_replies = (w.outbound_replies || 0) + counts.outbound_reply;
-  if (counts.zero_cash_day) w.zero_cash_days = (w.zero_cash_days || 0) + counts.zero_cash_day;
-
-  writeJson(METRICS_FILE, metrics);
-}
-
+function todayStr() { return new Date().toISOString().slice(0, 10); }
 function requireWeekKey(d) {
   const now = new Date(d);
   const start = new Date(now.getFullYear(), 0, 1);
   const diff = now - start + (start.getDay() || 7) * 86400000;
   const weekNo = Math.ceil(diff / (7 * 86400000));
   return `${now.getFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+}
+
+/* --- Crash protection: never exit on uncaught errors --- */
+process.on('uncaughtException', (err) => {
+  log(`🚨 UNCAUGHT EXCEPTION: ${err.message}`);
+  log(`   Stack: ${err.stack}`);
+  // Do NOT exit — keep the loop running
+});
+process.on('unhandledRejection', (reason) => {
+  log(`🚨 UNHANDLED REJECTION: ${reason}`);
+  // Do NOT exit — keep the loop running
+});
+
+/* --- Pipeline steps (each wrapped in try/catch so one failure never stops the loop) --- */
+async function checkDueTouches() {
+  try {
+    log('Checking for due outbound touches...');
+    run('node tools/outbound/sequence-tracker.mjs', 'Sequence tracker');
+    run(`node tools/outbound/email-generator.mjs --all`, 'Email generator — prepare send queue');
+
+    const queue = readJson(SEND_QUEUE, { total: 0, emails: [] });
+    if (queue.emails && queue.emails.length > 0) {
+      log(`📧 ${queue.emails.length} email(s) ready to send via Gmail:`);
+      for (const e of queue.emails) {
+        log(`   Touch ${e.touch} → ${e.email}: "${e.subject}"`);
+      }
+      log(`   Dispatch: node tools/gmail/dispatch.mjs --send`);
+    } else {
+      log('No emails due to send this cycle.');
+    }
+  } catch (e) {
+    log(`✗ checkDueTouches error: ${e.message}`);
+  }
+}
+
+async function generateContent() {
+  try {
+    log('Generating content...');
+    run('node tools/content/shorts-generator.mjs', 'Shorts generator');
+    run('node tools/content/linkedin-generator.mjs', 'LinkedIn generator');
+  } catch (e) {
+    log(`✗ generateContent error: ${e.message}`);
+  }
+}
+
+async function checkStrikes() {
+  try {
+    log('Running strike trigger...');
+    run('node tools/metrics/strike-trigger.mjs', 'Strike trigger');
+  } catch (e) {
+    log(`✗ checkStrikes error: ${e.message}`);
+  }
+}
+
+async function syncFunnelMetrics() {
+  try {
+    log('Syncing funnel metrics from server...');
+    const funnel = readJson(FUNNEL_FILE, { events: [] });
+    const events = funnel.events || [];
+
+    if (events.length === 0) {
+      log('No new funnel events to sync.');
+      return;
+    }
+
+    const d = todayStr();
+    const todayEvents = events.filter((e) => e.date === d);
+    const counts = {};
+    for (const e of todayEvents) {
+      counts[e.type] = (counts[e.type] || 0) + e.value;
+    }
+
+    let summary = '';
+    for (const [type, count] of Object.entries(counts)) {
+      summary += ` ${type}:${count}`;
+    }
+    log(`Synced ${todayEvents.length} funnel event(s) today:${summary}`);
+
+    const metrics = readJson(METRICS_FILE, { weeks: {} });
+    const wk = requireWeekKey(d);
+    if (!metrics.weeks) metrics.weeks = {};
+    if (!metrics.weeks[wk]) metrics.weeks[wk] = {};
+
+    const w = metrics.weeks[wk];
+    if (counts.trial_start) w.trial_starts = (w.trial_starts || 0) + counts.trial_start;
+    if (counts.paid_close) {
+      w.paid_closes = (w.paid_closes || 0) + counts.paid_close;
+      w.new_cash = (w.new_cash || 0) + counts.paid_close * 19;
+    }
+    if (counts.site_visit) w.site_visits = (w.site_visits || 0) + counts.site_visit;
+    if (counts.app_open) w.app_opens = (w.app_opens || 0) + counts.app_open;
+    if (counts.outbound_sent) w.outbound_sent = (w.outbound_sent || 0) + counts.outbound_sent;
+    if (counts.outbound_reply) w.outbound_replies = (w.outbound_replies || 0) + counts.outbound_reply;
+    if (counts.zero_cash_day) w.zero_cash_days = (w.zero_cash_days || 0) + counts.zero_cash_day;
+
+    writeJson(METRICS_FILE, metrics);
+  } catch (e) {
+    log(`✗ syncFunnelMetrics error: ${e.message}`);
+  }
 }
 
 /* --- Daemon state --- */
@@ -153,22 +182,33 @@ function loadState() {
     lastCheck: 0,
     lastFunnelSync: 0,
     runs: 0,
+    restarts: 0,
   });
 }
 function saveState(state) {
   writeJson(STATE_FILE, state);
 }
 
+/* --- Heartbeat: proves the daemon is alive --- */
+function heartbeatLoop() {
+  heartbeat++;
+  log(`💓 Daemon heartbeat #${heartbeat} — loop alive, ${new Date().toISOString()}`);
+  setTimeout(heartbeatLoop, HEARTBEAT_INTERVAL_MS);
+}
+
 /* --- Main loop --- */
 async function main() {
   const state = loadState();
+  state.restarts = (state.restarts || 0) + 1;
   const now = Date.now();
 
   log('=== CLAUSERY AUTOMATION DAEMON STARTED ===');
+  log(`Restart #${state.restarts}`);
   log(`Due-touch check: every ${CHECK_INTERVAL_MS / 60000} min`);
   log(`Content generation: every ${CONTENT_INTERVAL_MS / 3600000} h`);
   log(`Strike trigger: every ${STRIKE_INTERVAL_MS / 3600000} h`);
   log(`Funnel sync: every ${FUNNEL_SYNC_INTERVAL_MS / 60000} min`);
+  log(`Heartbeat: every ${HEARTBEAT_INTERVAL_MS / 60000} min`);
   log('');
 
   // Immediate first run
@@ -181,35 +221,42 @@ async function main() {
 
   // Loop
   setInterval(async () => {
-    const n = Date.now();
-    state.runs++;
+    try {
+      const n = Date.now();
+      state.runs++;
 
-    // Due touches — every CHECK_INTERVAL_MS
-    if (n - state.lastCheck >= CHECK_INTERVAL_MS) {
-      await checkDueTouches();
-      state.lastCheck = n;
+      // Due touches — every CHECK_INTERVAL_MS
+      if (n - state.lastCheck >= CHECK_INTERVAL_MS) {
+        await checkDueTouches();
+        state.lastCheck = n;
+      }
+
+      // Funnel sync — every FUNNEL_SYNC_INTERVAL_MS
+      if (n - state.lastFunnelSync >= FUNNEL_SYNC_INTERVAL_MS) {
+        await syncFunnelMetrics();
+        state.lastFunnelSync = n;
+      }
+
+      // Content — every CONTENT_INTERVAL_MS
+      if (n - state.lastContentRun >= CONTENT_INTERVAL_MS) {
+        await generateContent();
+        state.lastContentRun = n;
+      }
+
+      // Strike trigger — every STRIKE_INTERVAL_MS
+      if (n - state.lastStrikeRun >= STRIKE_INTERVAL_MS) {
+        await checkStrikes();
+        state.lastStrikeRun = n;
+      }
+
+      saveState(state);
+    } catch (e) {
+      log(`✗ Loop iteration error: ${e.message}`);
     }
-
-    // Funnel sync — every FUNNEL_SYNC_INTERVAL_MS
-    if (n - state.lastFunnelSync >= FUNNEL_SYNC_INTERVAL_MS) {
-      await syncFunnelMetrics();
-      state.lastFunnelSync = n;
-    }
-
-    // Content — every CONTENT_INTERVAL_MS
-    if (n - state.lastContentRun >= CONTENT_INTERVAL_MS) {
-      await generateContent();
-      state.lastContentRun = n;
-    }
-
-    // Strike trigger — every STRIKE_INTERVAL_MS
-    if (n - state.lastStrikeRun >= STRIKE_INTERVAL_MS) {
-      await checkStrikes();
-      state.lastStrikeRun = n;
-    }
-
-    saveState(state);
   }, CHECK_INTERVAL_MS);
+
+  // Start heartbeat
+  heartbeatLoop();
 
   log('Daemon loop running. Press Ctrl+C to stop.');
   log('');
@@ -221,7 +268,7 @@ async function main() {
 
   // Graceful shutdown
   process.on('SIGINT', () => {
-    log('Daemon stopped.');
+    log('Daemon stopped (SIGINT).');
     saveState(state);
     process.exit(0);
   });
@@ -232,4 +279,8 @@ async function main() {
   });
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => {
+  log(`🚨 MAIN catch: ${e.message}`);
+  // Restart main instead of exiting
+  setTimeout(() => main(), 5000);
+});
