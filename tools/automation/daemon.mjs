@@ -1,0 +1,235 @@
+/* Clausery <https://getclausery.github.io> — (C) 2026 Clausery. AGPL-3.0-or-later WITH Clausery-Trademark-Exception.
+   Automation daemon: runs the full outbound + content + metrics pipeline on a schedule.
+   Start with: node tools/automation/daemon.mjs
+   It loops forever, checking for due touches every hour, running strike triggers daily,
+   and preparing the Gmail send queue. Works whether you're at the keyboard or not.
+
+   Schedule:
+     - Every 60 min: check due touches, prepare send queue
+     - Every 24 h:   run strike trigger, generate content
+     - Every 30 min: sync funnel metrics from server
+     - On demand:    `node tools/automate.mjs` runs the pipeline once immediately
+
+   Gmail sending: the daemon writes tools/outbound/outbox/send-queue.json.
+   Run `node tools/gmail/dispatch.mjs --send` to dispatch queued emails via Gmail connector.
+   Run `node tools/gmail/check-replies.mjs --process` after checking Gmail for replies.
+
+   Auto-strike enforcement: miss target 2 consecutive weeks → cut or rewrite channel.
+   New Cash = $0 for 3 consecutive days → code freeze (outbound only).
+*/
+
+/* --- Config --- */
+const fs = await import('node:fs');
+const path = await import('node:path');
+const { execSync } = await import('node:child_process');
+
+const CHECK_INTERVAL_MS = 60 * 60 * 1000;      // 1 hour between due-touch checks
+const CONTENT_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 h between content generation
+const STRIKE_INTERVAL_MS = 24 * 60 * 60 * 1000;   // 24 h between strike checks
+const FUNNEL_SYNC_INTERVAL_MS = 30 * 60 * 1000;   // 30 min between funnel syncs
+
+const SEND_QUEUE = 'tools/outbound/outbox/send-queue.json';
+const DAEMON_LOG = 'tools/automation/daemon.log';
+const STATE_FILE = 'tools/automation/daemon-state.json';
+const FUNNEL_FILE = 'server/data/funnel-events.json';
+const METRICS_FILE = 'tools/metrics/metrics.json';
+
+function log(msg) {
+  const ts = new Date().toISOString().slice(11, 19);
+  const line = `[${ts}] ${msg}`;
+  console.log(line);
+  try { fs.appendFileSync(DAEMON_LOG, line + '\n'); } catch { /* ignore */ }
+}
+
+function readJson(file, fallback) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
+}
+function writeJson(file, data) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(data, null, 2));
+}
+function run(cmd, label) {
+  log(`▶ ${label}`);
+  try {
+    const out = execSync(cmd, { encoding: 'utf8', stdio: 'pipe' });
+    const trimmed = out.trim();
+    if (trimmed) console.log(trimmed);
+    return trimmed;
+  } catch (e) {
+    log(`✗ ${label} failed: ${e.message}`);
+    if (e.stdout) console.error(e.stdout.trim());
+    if (e.stderr) console.error(e.stderr.trim());
+  }
+}
+
+/* --- Pipeline steps --- */
+async function checkDueTouches() {
+  log('Checking for due outbound touches...');
+  run('node tools/outbound/sequence-tracker.mjs', 'Sequence tracker');
+  run(`node tools/outbound/email-generator.mjs --all`, 'Email generator — prepare send queue');
+
+  // Report send queue status
+  const queue = readJson(SEND_QUEUE, { total: 0, emails: [] });
+  if (queue.emails && queue.emails.length > 0) {
+    log(`📧 ${queue.emails.length} email(s) ready to send via Gmail:`);
+    for (const e of queue.emails) {
+      log(`   Touch ${e.touch} → ${e.email}: "${e.subject}"`);
+    }
+    log(`   Dispatch: node tools/gmail/dispatch.mjs --send`);
+  } else {
+    log('No emails due to send this cycle.');
+  }
+}
+
+async function generateContent() {
+  log('Generating content...');
+  run('node tools/content/shorts-generator.mjs', 'Shorts generator');
+  run('node tools/content/linkedin-generator.mjs', 'LinkedIn generator');
+}
+
+async function checkStrikes() {
+  log('Running strike trigger...');
+  run('node tools/metrics/strike-trigger.mjs', 'Strike trigger');
+}
+
+async function syncFunnelMetrics() {
+  log('Syncing funnel metrics from server...');
+  const funnel = readJson(FUNNEL_FILE, { events: [] });
+  const events = funnel.events || [];
+
+  if (events.length === 0) {
+    log('No new funnel events to sync.');
+    return;
+  }
+
+  // Count events by type for today
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayEvents = events.filter((e) => e.date === todayStr);
+  const counts = {};
+  for (const e of todayEvents) {
+    counts[e.type] = (counts[e.type] || 0) + e.value;
+  }
+
+  let summary = '';
+  for (const [type, count] of Object.entries(counts)) {
+    summary += ` ${type}:${count}`;
+  }
+  log(`Synced ${todayEvents.length} funnel event(s) today:${summary}`);
+
+  // Record in metrics
+  const metrics = readJson(METRICS_FILE, { weeks: {} });
+  const wk = requireWeekKey(todayStr);
+  if (!metrics.weeks) metrics.weeks = {};
+  if (!metrics.weeks[wk]) metrics.weeks[wk] = {};
+
+  const w = metrics.weeks[wk];
+  if (counts.trial_start) w.trial_starts = (w.trial_starts || 0) + counts.trial_start;
+  if (counts.paid_close) {
+    w.paid_closes = (w.paid_closes || 0) + counts.paid_close;
+    w.new_cash = (w.new_cash || 0) + counts.paid_close * 19;
+  }
+  if (counts.site_visit) w.site_visits = (w.site_visits || 0) + counts.site_visit;
+  if (counts.app_open) w.app_opens = (w.app_opens || 0) + counts.app_open;
+  if (counts.outbound_sent) w.outbound_sent = (w.outbound_sent || 0) + counts.outbound_sent;
+  if (counts.outbound_reply) w.outbound_replies = (w.outbound_replies || 0) + counts.outbound_reply;
+  if (counts.zero_cash_day) w.zero_cash_days = (w.zero_cash_days || 0) + counts.zero_cash_day;
+
+  writeJson(METRICS_FILE, metrics);
+}
+
+function requireWeekKey(d) {
+  const now = new Date(d);
+  const start = new Date(now.getFullYear(), 0, 1);
+  const diff = now - start + (start.getDay() || 7) * 86400000;
+  const weekNo = Math.ceil(diff / (7 * 86400000));
+  return `${now.getFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+}
+
+/* --- Daemon state --- */
+function loadState() {
+  return readJson(STATE_FILE, {
+    lastContentRun: 0,
+    lastStrikeRun: 0,
+    lastCheck: 0,
+    lastFunnelSync: 0,
+    runs: 0,
+  });
+}
+function saveState(state) {
+  writeJson(STATE_FILE, state);
+}
+
+/* --- Main loop --- */
+async function main() {
+  const state = loadState();
+  const now = Date.now();
+
+  log('=== CLAUSERY AUTOMATION DAEMON STARTED ===');
+  log(`Due-touch check: every ${CHECK_INTERVAL_MS / 60000} min`);
+  log(`Content generation: every ${CONTENT_INTERVAL_MS / 3600000} h`);
+  log(`Strike trigger: every ${STRIKE_INTERVAL_MS / 3600000} h`);
+  log(`Funnel sync: every ${FUNNEL_SYNC_INTERVAL_MS / 60000} min`);
+  log('');
+
+  // Immediate first run
+  state.runs++;
+  await checkDueTouches();
+  await syncFunnelMetrics();
+  state.lastCheck = now;
+  state.lastFunnelSync = now;
+  saveState(state);
+
+  // Loop
+  setInterval(async () => {
+    const n = Date.now();
+    state.runs++;
+
+    // Due touches — every CHECK_INTERVAL_MS
+    if (n - state.lastCheck >= CHECK_INTERVAL_MS) {
+      await checkDueTouches();
+      state.lastCheck = n;
+    }
+
+    // Funnel sync — every FUNNEL_SYNC_INTERVAL_MS
+    if (n - state.lastFunnelSync >= FUNNEL_SYNC_INTERVAL_MS) {
+      await syncFunnelMetrics();
+      state.lastFunnelSync = n;
+    }
+
+    // Content — every CONTENT_INTERVAL_MS
+    if (n - state.lastContentRun >= CONTENT_INTERVAL_MS) {
+      await generateContent();
+      state.lastContentRun = n;
+    }
+
+    // Strike trigger — every STRIKE_INTERVAL_MS
+    if (n - state.lastStrikeRun >= STRIKE_INTERVAL_MS) {
+      await checkStrikes();
+      state.lastStrikeRun = n;
+    }
+
+    saveState(state);
+  }, CHECK_INTERVAL_MS);
+
+  log('Daemon loop running. Press Ctrl+C to stop.');
+  log('');
+  log('Manual commands:');
+  log('  node tools/automate.mjs              # run full pipeline once');
+  log('  node tools/gmail/dispatch.mjs --send # dispatch queued emails via Gmail');
+  log('  node tools/gmail/check-replies.mjs   # see Gmail search queries for replies');
+  log('  node tools/funnel/trial-tracker.mjs --event paid_close --value 1  # record sale');
+
+  // Graceful shutdown
+  process.on('SIGINT', () => {
+    log('Daemon stopped.');
+    saveState(state);
+    process.exit(0);
+  });
+  process.on('SIGTERM', () => {
+    log('Daemon stopped (SIGTERM).');
+    saveState(state);
+    process.exit(0);
+  });
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

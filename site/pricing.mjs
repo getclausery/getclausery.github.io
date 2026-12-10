@@ -1,5 +1,5 @@
 import { faqLd, crumbsLd, SITE, ONLINE_KEYS } from '../tools/partials.mjs';
-import { CHECKOUT_URLS, KEY_REQUEST_URL, CONTACT_EMAIL, PRICES, YEARLY_MONTHS_FREE, TRIAL_DAYS, REFUND_DAYS, keyRequestUrl, mailto } from '../app/config.js';
+import { CHECKOUT_URLS, KEY_REQUEST_URL, CONTACT_EMAIL, PRICES, YEARLY_MONTHS_FREE, TRIAL_DAYS, REFUND_DAYS, keyRequestUrl, mailto, API_RENDERS_PER_MONTH, API_OVERAGE_PER_1000, SITE_URL } from '../app/config.js';
 import { PLANS } from '../app/lib/license.js';
 import { FREE_BULK_ROWS } from '../app/lib/bulk.js';
 import { LIB } from './library.mjs';
@@ -16,8 +16,10 @@ const buy = (plan, name, cls) => {
     ? `<a class="${cls}" href="${CHECKOUT_URLS[plan]}" rel="noopener" data-checkout="${plan}">${label}</a>`
     : `<a class="${cls}" href="${keyRequestUrl(name)}" data-checkout="${plan}">Request a ${name} key</a>`;
 };
-// The one-time Pro purchase is offered once its price is configured (see PRICES.lifetime in app/config.js).
-const LIFETIME = !!PRICES.lifetime;
+// The one-time Pro purchase is offered once its price AND checkout link are configured
+// (see PRICES.lifetime and CHECKOUT_URLS.lifetime in app/config.js). It stays hidden
+// everywhere until both are set.
+const LIFETIME = !!PRICES.lifetime && !!CHECKOUT_URLS.lifetime;
 
 // Questions shown at the foot of the page and published as FAQPage data.
 const FAQ = [
@@ -33,20 +35,21 @@ const FAQ = [
   ['How do I activate my purchase?', 'After paying, select Open Clausery on the confirmation page or in your receipt email. Your plan activates automatically and opens the app, with no separate account and no key to copy. Use that receipt button on another device too. Keep the access link private.'],
   ['How many devices can use a plan?', 'Pro is for one named user and allows activation in up to five browser profiles. Team covers five named users and allows up to fifteen browser profiles. In an unused browser, go to Settings → Advanced activation → Remove from this browser to free an activation, or contact support if you cannot access it.'],
   ['How do I add Team seats?', `The online Team checkout covers five named users at $${PRICES.team}/month. Additional seats cost $${PRICES.teamSeat} per user/month and are arranged by request at ${CONTACT_EMAIL}. Contact us before purchasing for a larger team.`],
+  ['What is the API tier?', `Generate documents programmatically: POST a template and answers to ${SITE_URL}/api/render and get a .docx back. The API plan costs $${PRICES.api}/month with ${(API_RENDERS_PER_MONTH / 1000).toLocaleString()}k renders included, then $${API_OVERAGE_PER_1000} per 1,000 renders. Authentication is by API key, and usage is metered monthly. No browser or user seat is needed.`],
 ];
 // The paid plans as structured data, so search engines can read the prices on this page.
 const VALID_UNTIL = new Date(Date.now()+365*86400000).toISOString().slice(0,10);
 const offer = (name, price, unitText) => ({ '@type': 'Offer', name, price, priceCurrency: 'USD', availability: 'https://schema.org/InStock', validThrough: VALID_UNTIL, url: SITE + 'pricing/', priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitText } });
 const plansLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Clausery', applicationCategory: 'BusinessApplication', operatingSystem: 'Any (web browser)', url: SITE,
   offers: [offer('Free', '0', 'every library template and up to 3 of your own'), offer('Pro, monthly', String(PRICES.pro), 'per user per month'), offer('Pro, yearly', String(PRICES.proYearly), 'per user per year'),
-    ...(LIFETIME ? [offer('Pro, lifetime', String(PRICES.lifetime), 'one-time payment per user')] : []), offer('Team, 5 seats', String(PRICES.team), 'per month')] })}</script>`;
+    ...(LIFETIME ? [offer('Pro, lifetime', String(PRICES.lifetime), 'one-time payment per user')] : []), offer('Team, 5 seats', String(PRICES.team), 'per month'), offer('API', String(PRICES.api), 'per month')] })}</script>`;
 
 // The plan matrix is derived from the same configuration the app uses (PLANS) and the same constants the plan cards
 // read, so a price, a template allowance or a feature flag cannot differ between the table, the cards and the app.
 const ownTemplates = (plan) => (plan.maxTemplates === Infinity ? 'Unlimited' : `Up to ${plan.maxTemplates}`);
 const flag = (on) => (on ? 'Yes' : '—');
 const MATRIX = [
-  ['Price', '$0, no time limit', `$${PRICES.pro} per user per month, or $${PRICES.proYearly} per year`, `$${PRICES.team} per month, 5 seats included`, 'Custom'],
+  ['Price', '$0, no time limit', `$${PRICES.pro} per user per month, or $${PRICES.proYearly} per year`, `$${PRICES.team} per month, 5 seats included`, 'Custom', `$${PRICES.api} per month + ${API_OVERAGE_PER_1000}/1,000 renders over ${(API_RENDERS_PER_MONTH / 1000).toLocaleString()}k included`],
   [`All ${LIB.length} library templates`, 'Every one', 'Every one', 'Every one', 'Every one'],
   ['Your own Word templates', ownTemplates(PLANS.free), ownTemplates(PLANS.pro), ownTemplates(PLANS.team), ownTemplates(PLANS.enterprise)],
   ['Documents from a spreadsheet', `Up to ${FREE_BULK_ROWS}`, flag(PLANS.pro.bulk) === 'Yes' ? 'Unlimited' : '—', 'Unlimited', 'Unlimited'],
@@ -146,6 +149,20 @@ export const pages = [{
           <li>${TRIAL_DAYS}-day free trial for the team</li>
         </ul>
         ${buy('team', 'Start Team free trial', 'btn btn-primary')}
+      </div>
+      <div class="plan plan-api">
+        <h3>API</h3>
+        <p class="muted">Generate documents programmatically. Fill any Clausery template over HTTP and get a .docx back.</p>
+        <p class="price">$${PRICES.api} <small>/ month</small></p>
+        <p class="small muted">${(API_RENDERS_PER_MONTH / 1000).toLocaleString()}k renders included, then <a href="${mailto('Clausery API overage')}">$${API_OVERAGE_PER_1000} per 1,000 renders</a>.</p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>HTTP document generation (POST /api/render)</li>
+          <li>API key authentication</li>
+          <li>Usage metering and monthly reports</li>
+          <li>No browser required — runs server-side</li>
+        </ul>
+        ${buy('api', 'Start API free trial', 'btn btn-primary')}
       </div>
       <div class="plan plan-enterprise">
         <h3>Enterprise</h3>

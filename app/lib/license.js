@@ -5,11 +5,14 @@
    public key, so it works with no network and no vendor dependency. Works in browsers and Node via WebCrypto. */
 
 // unbranded: documents made from library templates carry no "Made with Clausery" line (app/lib/credit.js).
+// api: programmatic document generation over HTTP. Rendering happens server-side (server/api/), so API keys
+// never touch a browser and generated documents carry the same Clausery provenance stamp as app renders.
 export const PLANS = {
-  free: { name: 'Free', maxTemplates: 3, computed: false, intake: false, vault: false, packs: false, bulk: false, unbranded: false },
-  pro: { name: 'Pro', maxTemplates: Infinity, computed: true, intake: true, vault: true, packs: true, bulk: true, unbranded: true },
-  team: { name: 'Team', maxTemplates: Infinity, computed: true, intake: true, vault: true, packs: true, bulk: true, unbranded: true },
-  enterprise: { name: 'Enterprise', maxTemplates: Infinity, computed: true, intake: true, vault: true, packs: true, bulk: true, unbranded: true },
+  free: { name: 'Free', maxTemplates: 3, computed: false, intake: false, vault: false, packs: false, bulk: false, unbranded: false, api: false },
+  pro: { name: 'Pro', maxTemplates: Infinity, computed: true, intake: true, vault: true, packs: true, bulk: true, unbranded: true, api: false },
+  team: { name: 'Team', maxTemplates: Infinity, computed: true, intake: true, vault: true, packs: true, bulk: true, unbranded: true, api: false },
+  enterprise: { name: 'Enterprise', maxTemplates: Infinity, computed: true, intake: true, vault: true, packs: true, bulk: true, unbranded: true, api: false },
+  api: { name: 'API', maxTemplates: Infinity, computed: true, intake: true, vault: true, packs: true, bulk: true, unbranded: true, api: true, apiRendersPerMonth: 10000 },
 };
 
 const PREFIX = 'CLSY-';

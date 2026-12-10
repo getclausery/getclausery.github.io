@@ -25,10 +25,14 @@ export const CHECKOUT_URLS = {
   pro: 'https://getclausery.lemonsqueezy.com/checkout/buy/33635620-0033-4ace-8193-b2eb734b51f2?enabled=2227470',
   proYearly: 'https://getclausery.lemonsqueezy.com/checkout/buy/c3012391-8a2f-47ba-807e-31877967b105?enabled=2227471',
   team: 'https://getclausery.lemonsqueezy.com/checkout/buy/0c7c74e8-7be4-4fe4-b869-1fa585bce7de',
-  lifetime: '',
+  lifetime: 'mailto:getclausery@gmail.com?subject=Clausery%20Lifetime%20Pro%20key%20request',
+  api: '',
 };
 /* Prices in USD, shown on the website and in the app. They must match what the checkout links above charge. */
-export const PRICES = { pro: 19, proYearly: 190, team: 49, teamSeat: 9, lifetime: 99 };
+export const PRICES = { pro: 19, proYearly: 190, team: 49, teamSeat: 9, lifetime: 99, api: 79 };
+/* API tier: monthly price plus per-render overage. apiRendersPerMonth is the plan's included render quota. */
+export const API_RENDERS_PER_MONTH = 10000;
+export const API_OVERAGE_PER_1000 = 8;
 /** Months of Pro a yearly plan saves against paying monthly (2 at $19/$190). */
 export const YEARLY_MONTHS_FREE = Math.round((PRICES.pro * 12 - PRICES.proYearly) / PRICES.pro);
 /* The free Pro trial: one per browser, no card and no account. It starts and ends on the device and never renews. */

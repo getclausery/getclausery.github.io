@@ -21,6 +21,7 @@ import * as interviewView from './ui/views/interview.js';
 import * as settingsView from './ui/views/settings.js';
 import * as lockView from './ui/views/lock.js';
 import * as trialView from './ui/views/trial.js';
+import * as tagEditorView from './ui/views/tag-editor.js';
 
 const store = new Store();
 const plan = new Plan();
@@ -291,6 +292,7 @@ router
   .add('/', () => router.go('/templates', true))
   .add('/templates', (p) => guarded(templatesView.render, p, 'templates', 'Templates'))
   .add('/templates/:id', (p) => guarded(designerView.render, p, 'templates', 'Edit template'))
+  .add('/tag-editor', (p) => guarded(tagEditorView.render, p, 'templates', 'Click-to-Tag Editor'))
   .add('/drafts', (p) => guarded(draftsView.render, p, 'drafts', 'Drafts'))
   .add('/drafts/:id', (p) => guarded(interviewView.render, p, 'drafts', 'Draft'))
   .add('/settings', (p) => guarded(settingsView.render, p, 'settings', 'Settings'))
@@ -389,7 +391,7 @@ async function boot() {
   // licensees and local dev see nothing (see app/lib/copyguard.js).
   installCopyGuard();
   document.getElementById('nav-version').textContent = 'v' + APP_VERSION;
-  const navIcons = { templates: 'file', drafts: 'edit', settings: 'settings', docs: 'info' };
+  const navIcons = { templates: 'file', 'tag-editor': 'edit', drafts: 'edit', settings: 'settings', docs: 'info' };
   for (const a of document.querySelectorAll('#nav a[data-nav]')) a.querySelector('.nav-icon').replaceWith(icon(navIcons[a.dataset.nav] || 'info'));
   try { await store.open(); } catch (e) { setChildren(main, h('div.notice.notice-danger', icon('warn'), h('div', h('strong', 'Clausery needs local storage. '), String(e.message || e), ' Private browsing modes and some privacy settings block IndexedDB.'))); return; }
   ctx.settings = { ...DEFAULT_SETTINGS, ...(await store.getSetting('settings', {})) };

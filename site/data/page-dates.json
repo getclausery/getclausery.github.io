@@ -1,7 +1,7 @@
 {
  "": {
-  "date": "2026-12-05",
-  "hash": "e7de64d5997d02a0"
+  "date": "2026-12-06",
+  "hash": "ef91c5e7231ed7de"
  },
  ".well-known/change-password": {
   "date": "2026-11-23",
@@ -36,8 +36,8 @@
   "hash": "f825300738f14483"
  },
  "business-document-kit/": {
-  "date": "2026-11-23",
-  "hash": "3167bd554296297e"
+  "date": "2026-12-06",
+  "hash": "e6c3c48ef4fa2063"
  },
  "changelog.html": {
   "date": "2026-12-05",
@@ -200,44 +200,48 @@
   "hash": "a5485f3f955e11e1"
  },
  "docs/": {
-  "date": "2026-11-23",
-  "hash": "2eecb2a807a150b6"
+  "date": "2026-12-06",
+  "hash": "2caeeedc5a1cfba4"
+ },
+ "docs/api.html": {
+  "date": "2026-12-05",
+  "hash": "0000000000000000"
  },
  "docs/backups.html": {
-  "date": "2026-11-23",
-  "hash": "f29c2fcefc748f01"
+  "date": "2026-12-06",
+  "hash": "4fdc2ff4f3667765"
  },
  "docs/faq.html": {
-  "date": "2026-11-23",
-  "hash": "8af44e5c55c2c97c"
+  "date": "2026-12-06",
+  "hash": "078c111c9194f9aa"
  },
  "docs/intake.html": {
-  "date": "2026-11-23",
-  "hash": "e7e18e8a0c8e645b"
+  "date": "2026-12-06",
+  "hash": "ef993bffbafa8089"
  },
  "docs/logic.html": {
-  "date": "2026-11-23",
-  "hash": "3bfeab7a240ca5ce"
+  "date": "2026-12-06",
+  "hash": "af7fd27e5fb89142"
  },
  "docs/questionnaire.html": {
-  "date": "2026-11-23",
-  "hash": "9a15f5a62656042f"
+  "date": "2026-12-06",
+  "hash": "8c33b88e86585015"
  },
  "docs/security.html": {
-  "date": "2026-11-23",
-  "hash": "17ceaa23c3f0d281"
+  "date": "2026-12-06",
+  "hash": "9c5d6c781607a854"
  },
  "docs/self-hosting.html": {
-  "date": "2026-12-05",
-  "hash": "d70c96297b950e73"
+  "date": "2026-12-06",
+  "hash": "37f6ac3fcf48d626"
  },
  "docs/teams.html": {
-  "date": "2026-11-23",
-  "hash": "3570324e6099f729"
+  "date": "2026-12-06",
+  "hash": "a8d7bd194206a866"
  },
  "docs/templates.html": {
-  "date": "2026-11-23",
-  "hash": "bacd1d04f8d1f755"
+  "date": "2026-12-06",
+  "hash": "04d7923b6088d0f3"
  },
  "for/": {
   "date": "2026-12-05",
@@ -804,8 +808,8 @@
   "hash": "90b6c4d2cfcaebf9"
  },
  "pricing/": {
-  "date": "2026-12-05",
-  "hash": "3610e1720e75b523"
+  "date": "2026-12-06",
+  "hash": "d9707c3ebc4937d3"
  },
  "receipts/cash-receipt.html": {
   "date": "2026-11-23",
@@ -836,8 +840,8 @@
   "hash": "5e4137e952b3f2f7"
  },
  "templates/": {
-  "date": "2026-12-05",
-  "hash": "656b4b0ae0b97a0c"
+  "date": "2026-12-06",
+  "hash": "ba01d5c3d430b166"
  },
  "templates/bill-of-sale-template.html": {
   "date": "2026-11-23",
@@ -852,8 +856,8 @@
   "hash": "42fe5748ea288204"
  },
  "templates/board-resolution.html": {
-  "date": "2026-12-05",
-  "hash": "aa024aedd06d9713"
+  "date": "2026-12-06",
+  "hash": "462aef71ea298d5d"
  },
  "templates/business-sale-nda-template.html": {
   "date": "2026-11-23",
@@ -940,8 +944,8 @@
   "hash": "0e8532ffed2168ae"
  },
  "templates/contractor-nda.html": {
-  "date": "2026-12-05",
-  "hash": "a3f68a0411071310"
+  "date": "2026-12-06",
+  "hash": "87e46aed5a2baa18"
  },
  "templates/credit-note-template.html": {
   "date": "2026-11-23",
@@ -1068,8 +1072,8 @@
   "hash": "270536f3e19b0e10"
  },
  "templates/hold-harmless-agreement.html": {
-  "date": "2026-12-05",
-  "hash": "8c766d55716215fc"
+  "date": "2026-12-06",
+  "hash": "6b50a78c2b24c2fe"
  },
  "templates/independent-contractor-agreement.html": {
   "date": "2026-12-05",
@@ -1184,8 +1188,8 @@
   "hash": "81ca21218008fb7b"
  },
  "templates/mutual-nda.html": {
-  "date": "2026-12-05",
-  "hash": "df7292ab853d420b"
+  "date": "2026-12-06",
+  "hash": "5d3d30b0b1528c2b"
  },
  "templates/nanny-contract-template.html": {
   "date": "2026-11-23",
@@ -1272,8 +1276,8 @@
   "hash": "40d1b574f95c2dc8"
  },
  "templates/payment-reminder-letter.html": {
-  "date": "2026-12-05",
-  "hash": "23d7d9187611efe8"
+  "date": "2026-12-06",
+  "hash": "e4247c809dbb8e56"
  },
  "templates/performance-improvement-plan-template.html": {
   "date": "2026-11-23",
@@ -1480,8 +1484,8 @@
   "hash": "1f82aaabd4c7e1ba"
  },
  "templates/severance-agreement.html": {
-  "date": "2026-12-05",
-  "hash": "ad39023128cd8891"
+  "date": "2026-12-06",
+  "hash": "f070e6ff08b2aafa"
  },
  "templates/social-media-management-contract-template.html": {
   "date": "2026-11-23",

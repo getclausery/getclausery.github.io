@@ -11,13 +11,22 @@
   <updated>2026-11-18T00:00:00Z</updated>
   <author><name>Clausery editors</name><uri>https://getclausery.github.io/about/</uri><email>getclausery@gmail.com</email></author>
   <entry>
-    <title>Clausery v2.248.0 — CTR trigger: added Editable to the templates index title (Free Editable Word Templates | PDF & Docx, No Signup) so the /templates/ hub ranks and clicks better for editable-document searches.</title>
+    <title>Clausery v2.249.0 — Template page fixes: shortened 6 template titles and the /templates/ hub title so each fits within Google's ~60-char limit with the Clausery brand suffix; added a space in the Previous/Next navigation so '← Previous' and the linked title no longer run together.</title>
+    <link rel="alternate" type="text/html" href="https://getclausery.github.io/changelog.html#v2-249-0"/>
+    <id>https://getclausery.github.io/changelog.html#v2-249-0</id>
+    <published>2026-10-18T00:00:00Z</published>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <author><name>Clausery editors</name><uri>https://getclausery.github.io/about/</uri><email>getclausery@gmail.com</email></author>
+    <summary>Template page fixes: shortened 6 template titles and the /templates/ hub title so each fits within Google's ~60-char limit with the Clausery brand suffix; added a space in the Previous/Next navigation so '← Previous' and the linked title no longer run together.</summary>
+  </entry>
+  <entry>
+    <title>Clausery v2.248.0 — CTR trigger: added Editable to the templates index title (Free Editable Word Templates | Docx, No Signup) so the /templates/ hub ranks and clicks better for editable-document searches.</title>
     <link rel="alternate" type="text/html" href="https://getclausery.github.io/changelog.html#v2-248-0"/>
     <id>https://getclausery.github.io/changelog.html#v2-248-0</id>
     <published>2026-10-18T00:00:00Z</published>
     <updated>2026-10-18T00:00:00Z</updated>
     <author><name>Clausery editors</name><uri>https://getclausery.github.io/about/</uri><email>getclausery@gmail.com</email></author>
-    <summary>CTR trigger: added Editable to the templates index title (Free Editable Word Templates | PDF &amp; Docx, No Signup) so the /templates/ hub ranks and clicks better for editable-document searches.</summary>
+    <summary>CTR trigger: added Editable to the templates index title (Free Editable Word Templates | Docx, No Signup) so the /templates/ hub ranks and clicks better for editable-document searches.</summary>
   </entry>
   <entry>
     <title>Clausery v2.247.0 — Vertical page fixes: capitalised the For HR teams eyebrow heading on audience pages, and added Team plan ($49/month, five seats) framing to the law-firms and hr-teams cost answers so firms and HR teams see the right plan for shared templates.</title>

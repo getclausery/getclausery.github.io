@@ -72,6 +72,7 @@ and {party_b_name} ("{party_b_short}").</code></pre>
   <li><a href="${rel}docs/logic.html">Logic &amp; calculations</a>: the expression language.</li>
   <li><a href="${rel}docs/intake.html">Client intake forms</a>: let clients answer offline.</li>
   <li><a href="${rel}docs/teams.html">Teams &amp; template packs</a>: share an approved template library with colleagues.</li>
+  <li><a href="${rel}docs/api.html">API &amp; document generation</a>: generate Word documents over HTTP with the API plan.</li>
 </ul>`),
 
 page('docs/templates.html', 'Template syntax', 'How to tag a Word template for Clausery: simple placeholders, conditional sections, repeating lists, table rows, line breaks, calculations and built-in values like today\'s date and the next invoice number.', (rel) => `

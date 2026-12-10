@@ -78,6 +78,7 @@ export const SEARCH_INTENT = {
   "docs/questionnaire.html": ["designing the questionnaire", "informational", "docs"],
   "docs/security.html": ["clausery security", "informational", "docs"],
   "docs/self-hosting.html": ["self hosting clausery", "informational", "docs"],
+  "docs/api.html": ["clausery api documents", "informational", "docs"],
   "docs/teams.html": ["teams and template packs", "informational", "docs"],
   "docs/templates.html": ["template syntax", "informational", "docs"],
   "for/": ["who clausery is for", "navigational", "audiences"],
