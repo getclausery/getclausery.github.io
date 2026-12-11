@@ -35,6 +35,7 @@ const DAEMON_LOG = 'tools/automation/daemon.log';
 const STATE_FILE = 'tools/automation/daemon-state.json';
 const FUNNEL_FILE = 'server/data/funnel-events.json';
 const METRICS_FILE = 'tools/metrics/metrics.json';
+const DISPATCH_LOG = 'tools/outbound/outbox/dispatch-log.json';
 
 let heartbeat = 0;
 
@@ -73,6 +74,52 @@ function requireWeekKey(d) {
   const diff = now - start + (start.getDay() || 7) * 86400000;
   const weekNo = Math.ceil(diff / (7 * 86400000));
   return `${now.getFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+}
+
+/* --- Record dispatched emails in funnel + dispatch log --- */
+async function recordDispatch(email) {
+  try {
+    const today = todayStr();
+    const wk = requireWeekKey(today);
+
+    // Record in dispatch log
+    const dispatchLog = readJson(DISPATCH_LOG, { sent: [], errors: [] });
+    dispatchLog.sent.push({
+      prospect_id: email.prospect_id,
+      email: email.to,
+      segment: email.segment,
+      touch: email.touch,
+      template: email.template,
+      subject: email.subject,
+      sent_at: new Date().toISOString(),
+      dispatched_via: 'gmail-send-message'
+    });
+    writeJson(DISPATCH_LOG, dispatchLog);
+
+    // Record in funnel metrics
+    const metrics = readJson(METRICS_FILE, { weeks: {} });
+    if (!metrics.weeks) metrics.weeks = {};
+    if (!metrics.weeks[wk]) metrics.weeks[wk] = {};
+    const w = metrics.weeks[wk];
+    w.outbound_sent = (w.outbound_sent || 0) + 1;
+    writeJson(METRICS_FILE, metrics);
+
+    // Record in server funnel webhook data
+    const funnel = readJson(FUNNEL_FILE, { events: [] });
+    funnel.events.push({
+      type: 'outbound_sent',
+      value: 1,
+      date: today,
+      source: 'gmail-send-message',
+      label: email.prospect_id + ' touch-' + email.touch,
+      recordedAt: new Date().toISOString()
+    });
+    writeJson(FUNNEL_FILE, funnel);
+
+    log(`📊 Recorded dispatch: ${email.to} touch-${email.touch}`);
+  } catch (e) {
+    log(`✗ recordDispatch error: ${e.message}`);
+  }
 }
 
 /* --- Crash protection: never exit on uncaught errors --- */
