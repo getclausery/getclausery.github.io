@@ -13,6 +13,7 @@ import { applyPreset, presetNote } from './lib/presets.js';
 import { countEvent } from './lib/usage.js';
 import { newTrial, trialState, trialPayload, daysLeftText } from './lib/trial.js';
 import { priceLine, buyLabel } from './ui/offer.js';
+import { recordFunnelEvent } from './lib/api-client.js';
 import { installCopyGuard } from './lib/copyguard.js';
 import * as templatesView from './ui/views/templates.js';
 import * as designerView from './ui/views/designer.js';
@@ -50,6 +51,7 @@ const ctx = {
       if (!plan.isPaid) plan.set('pro', trialPayload(trialRec));
       renderStatus();
       countEvent('trial-started');
+      await recordFunnelEvent({ type: 'trial_start', value: 1, source: 'frontend', label: 'free-trial' });
       return trialState(trialRec);
     },
   },
@@ -58,6 +60,7 @@ const ctx = {
     const url = CHECKOUT_URLS[which];
     if (!url) { location.assign('../pricing/'); return; }
     countEvent('checkout-click/' + which);
+    void recordFunnelEvent({ type: 'checkout_click', value: 1, source: 'frontend', label: which });
     setTimeout(() => location.assign(url), 150);
   },
   templates: {

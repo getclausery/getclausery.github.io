@@ -78,6 +78,21 @@ export async function createApiKey({ plan = 'api', name } = {}) {
   return res.json();
 }
 
+/* Record a funnel event (trial start, paid close, site visit, etc.) */
+export async function recordFunnelEvent({ type, value, source, label } = {}) {
+  try {
+    const res = await fetch(`${BASE}/api/funnel`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type, value: value || 1, source: source || 'frontend', label: label || '' }),
+    });
+    return await res.json();
+  } catch (e) {
+    // Never throw — funnel tracking is best-effort on the static frontend
+    return { ok: false, error: e.message };
+  }
+}
+
 /* Health check */
 export async function apiHealth() {
   return json('/api/health');
