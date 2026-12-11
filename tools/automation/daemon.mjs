@@ -36,6 +36,7 @@ const STATE_FILE = 'tools/automation/daemon-state.json';
 const FUNNEL_FILE = 'server/data/funnel-events.json';
 const METRICS_FILE = 'tools/metrics/metrics.json';
 const DISPATCH_LOG = 'tools/outbound/outbox/dispatch-log.json';
+const PROSPECTS_FILE = 'tools/outbound/prospects.json';
 
 let heartbeat = 0;
 
@@ -74,6 +75,63 @@ function requireWeekKey(d) {
   const diff = now - start + (start.getDay() || 7) * 86400000;
   const weekNo = Math.ceil(diff / (7 * 86400000));
   return `${now.getFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+}
+
+/* --- Auto-strike enforcement: cut channels that miss 2 consecutive weeks --- */
+async function autoStrikeEnforcement() {
+  try {
+    const metrics = readJson(METRICS_FILE, { weeks: {} });
+    const data = readJson(PROSPECTS_FILE, { prospects: [] });
+    const wk = requireWeekKey(todayStr());
+    const week = metrics.weeks?.[wk];
+
+    if (!week) return;
+
+    const TARGETS = {
+      outbound_replies_per_week: 4,
+      new_cash_per_day: 350,
+      paid_closes_per_day: 2,
+      trial_starts_per_day: 14
+    };
+
+    let changed = false;
+
+    for (const [metric, target] of Object.entries(TARGETS)) {
+      const actual = week[metric];
+      if (actual === undefined) continue;
+
+      const hit = metric.includes('rate') ? actual >= target : actual >= target;
+      const history = week.strike_history || {};
+      const strikes = history[metric] || 0;
+
+      if (!hit && strikes >= 2) {
+        // Auto-cut: pause all prospects in the underperforming segment
+        if (metric === 'outbound_replies_per_week') {
+          // Pause all new prospects (stop sending to cold list)
+          const paused = data.prospects.filter((p) => p.status === 'new' && !p.strikePaused);
+          for (const p of paused) {
+            p.strikePaused = true;
+            p.status = 'strike-paused';
+            changed = true;
+          }
+          log(`🔴 AUTO-CUT: Outbound replies ${actual}/${target} — paused ${paused.length} new prospects`);
+        }
+        if (metric === 'new_cash_per_day' && actual === 0) {
+          // Zero cash for 2+ weeks: code freeze flag
+          week.codeFreeze = true;
+          changed = true;
+          log(`🔴 CODE FREEZE: New cash $0 for 2+ weeks — feature work paused, outbound only`);
+        }
+      }
+    }
+
+    if (changed) {
+      writeJson(PROSPECTS_FILE, data);
+      writeJson(METRICS_FILE, metrics);
+    }
+  } catch (e) {
+    log(`✗ autoStrikeEnforcement error: ${e.message}`);
+  }
 }
 
 /* --- Record dispatched emails in funnel + dispatch log --- */
@@ -290,11 +348,12 @@ async function main() {
         state.lastContentRun = n;
       }
 
-      // Strike trigger — every STRIKE_INTERVAL_MS
-      if (n - state.lastStrikeRun >= STRIKE_INTERVAL_MS) {
-        await checkStrikes();
-        state.lastStrikeRun = n;
-      }
+    // Strike trigger — every STRIKE_INTERVAL_MS
+    if (n - state.lastStrikeRun >= STRIKE_INTERVAL_MS) {
+      await checkStrikes();
+      await autoStrikeEnforcement();
+      state.lastStrikeRun = n;
+    }
 
       saveState(state);
     } catch (e) {
