@@ -22,6 +22,23 @@ const templateImages = new Map();
 const templateImageHashes = new Map();
 const entities = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…' };
 const decode = (s) => String(s).replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? Number.parseInt(e.slice(2), 16) : Number(e.slice(1))) : entities[e.toLowerCase()] ?? m);
+
+// Hub pages (-template.html) intentionally canonicalize to their main template page.
+// This consolidates ranking signals: hub pages are informational, main pages are action pages.
+const HUB_TO_MAIN = {
+  'independent-contractor': 'independent-contractor-agreement',
+  'employment-verification': 'employment-verification-letter',
+  'salary-increase': 'salary-increase-letter',
+  'two-weeks-notice': 'two-weeks-notice-letter',
+};
+function expectedCanonical(loc) {
+  const path = new URL(loc).pathname;
+  const m = path.match(/^\/templates\/(.+)\-template\.html$/);
+  if (!m) return loc; // self-canonical by default
+  const base = m[1];
+  const mainSlug = HUB_TO_MAIN[base] || base;
+  return `${SITE}templates/${mainSlug}.html`;
+}
 const fileFor = (url) => { const path = new URL(url).pathname.slice(1); return !path || path.endsWith('/') ? path + 'index.html' : path; };
 const checkStructuredUrls = (value, file) => {
   if (typeof value === 'string' && value.startsWith(SITE)) {
@@ -74,7 +91,8 @@ for (const loc of urls) {
   const html = readFileSync(file, 'utf8');
   documents.set(loc, html);
   const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(([, u]) => u);
-  if (canonicals.length !== 1 || canonicals[0] !== loc) fail(file, 'canonical must match its sitemap URL exactly');
+  const expected = expectedCanonical(loc);
+  if (canonicals.length !== 1 || canonicals[0] !== expected) fail(file, `canonical must be ${expected}, got ${canonicals.length ? canonicals[0] : '(none)'}`);
   if (/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(html)) fail(file, 'noindex page is included in sitemap');
   const robots = html.match(/<meta name="robots" content="([^"]+)"/)?.[1];
   if (!robots) fail(file, 'missing robots meta');

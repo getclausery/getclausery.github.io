@@ -852,13 +852,16 @@ ${releases.map((r) => `  <entry>
 
 // llms.txt (llmstxt.org): a plain summary and link map for AI assistants and answer engines.
 // section(prefix) includes the section index (e.g. 'templates/') plus every non-noindex child page under that prefix.
-const pageEntry = (p, displayTitle) => `- [${displayTitle || p.title}](${BASE}${p.path}): ${p.description}`;
+const pageEntry = (p, displayTitle) => { const url = p.canonical || `${BASE}${p.path}`; return `- [${displayTitle || p.title}](${url}): ${p.description}`; };
+// Hub pages canonicalize to their main page; skip them in llms.txt to avoid duplicate links.
+// The main page (self-canonical) is the one that should appear.
+const isHubPage = (p) => p.canonical && p.canonical !== `${BASE}${p.path}`;
 const findPage = (path) => pages.find((p) => p.path === path);
 const section = (prefix, opts = {}) => {
   const out = [];
   const idx = findPage(prefix);
-  if (idx && !idx.noindex) out.push(pageEntry(idx));
-  const kids = pages.filter((p) => p.path.startsWith(prefix) && p.path !== prefix && p.path.endsWith('.html') && !p.noindex);
+  if (idx && !idx.noindex && !isHubPage(idx)) out.push(pageEntry(idx));
+  const kids = pages.filter((p) => p.path.startsWith(prefix) && p.path !== prefix && p.path.endsWith('.html') && !p.noindex && !isHubPage(p));
   for (const p of kids) out.push(pageEntry(p));
   return out.join('\n');
 };
