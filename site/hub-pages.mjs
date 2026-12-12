@@ -2,6 +2,21 @@
 import { existsSync } from 'node:fs';
 import { esc, faqLd, faqHtml, LASTMOD, LASTMOD_LONG, crumbsLd, picture, SITE } from '../tools/partials.mjs';
 
+// Map template hub pages (-template.html) to their canonical main template page.
+// Consolidates ranking signals: hub pages are informational, main pages are action pages.
+const HUB_TO_MAIN = {
+  'independent-contractor': 'independent-contractor-agreement',
+  'employment-verification': 'employment-verification-letter',
+  'salary-increase': 'salary-increase-letter',
+  'two-weeks-notice': 'two-weeks-notice-letter',
+};
+function hubCanonical(path) {
+  const m = path.match(/^templates\/(.+)\-template\.html$/);
+  if (!m) return null;
+  const base = m[1];
+  const mainSlug = HUB_TO_MAIN[base] || base;
+  return `${SITE}templates/${mainSlug}.html`;
+}
 // Each hub: path, title (<60 chars), description (<160), eyebrow, h1, lead intro, sections, faq.
 const HUBS = [
   {
@@ -2675,8 +2690,12 @@ const docLd = (h) => {
   return `<script type="application/ld+json">${JSON.stringify(doc)}</script>`;
 };
 
-export const pages = HUBS.map((h) => ({
-  path: h.path, title: h.title, description: h.description, _toc: true, published: '2026-10-31', ogImage: hubOgImage(h.path),
-  extraHead: faqLd(h.faq) + crumbsLd(h.section ? [['Home', ''], [h.sectionLabel, h.section + '/'], [h.h1, h.path]] : [['Home', ''], [h.h1, h.path]]) + (h.path.startsWith('templates/') ? docLd(h) : ''),
-  body: (rel) => hubBody(h, rel),
-}));
+export const pages = HUBS.map((h) => {
+  const canon = h.path.startsWith('templates/') ? hubCanonical(h.path) : null;
+  return {
+    path: h.path, title: h.title, description: h.description, _toc: true, published: '2026-10-31', ogImage: hubOgImage(h.path),
+    extraHead: faqLd(h.faq) + crumbsLd(h.section ? [['Home', ''], [h.sectionLabel, h.section + '/'], [h.h1, h.path]] : [['Home', ''], [h.h1, h.path]]) + (h.path.startsWith('templates/') ? docLd(h) : ''),
+    canonical: canon,
+    body: (rel) => hubBody(h, rel),
+  };
+});
