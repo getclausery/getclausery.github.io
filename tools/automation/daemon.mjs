@@ -202,7 +202,7 @@ async function checkDueTouches() {
     if (queue.emails && queue.emails.length > 0) {
       log(`📧 ${queue.emails.length} email(s) ready to send via Gmail:`);
       for (const e of queue.emails) {
-        log(`   Touch ${e.touch} → ${e.email}: "${e.subject}"`);
+        log(`   Touch ${e.touch} → ${e.to}: "${e.subject}"`);
       }
       log(`   Dispatch: node tools/gmail/dispatch.mjs --send`);
     } else {
