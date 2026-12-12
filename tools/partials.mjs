@@ -297,6 +297,7 @@ export function header(rel, path, crumbItems = []) {
     </nav>
   </div>
 </header>
+${crumbItems.length ? crumbsHtml(crumbItems, rel) : ''}
 <div class="welcome-bar" id="welcome-bar" role="region" aria-label="Welcome back">
   <div class="wrap">
     <span class="wb-dot" aria-hidden="true"></span>
