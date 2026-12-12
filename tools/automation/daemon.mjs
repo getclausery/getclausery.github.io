@@ -25,6 +25,7 @@ const path = await import('node:path');
 const { execSync } = await import('node:child_process');
 
 const CHECK_INTERVAL_MS = 60 * 60 * 1000;      // 1 hour between due-touch checks
+const SEO_INTERVAL_MS = 60 * 60 * 1000;        // 1 hour between SEO optimization runs
 const CONTENT_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 h between content generation
 const STRIKE_INTERVAL_MS = 24 * 60 * 60 * 1000;   // 24 h between strike checks
 const FUNNEL_SYNC_INTERVAL_MS = 30 * 60 * 1000;   // 30 min between funnel syncs
@@ -33,6 +34,7 @@ const HEARTBEAT_INTERVAL_MS = 15 * 60 * 1000;     // 15 min heartbeat log
 const SEND_QUEUE = 'tools/outbound/outbox/send-queue.json';
 const DAEMON_LOG = 'tools/automation/daemon.log';
 const STATE_FILE = 'tools/automation/daemon-state.json';
+const SEO_STATE_FILE = 'tools/seo/seo-state.json';
 const FUNNEL_FILE = 'server/data/funnel-events.json';
 const METRICS_FILE = 'tools/metrics/metrics.json';
 const DISPATCH_LOG = 'tools/outbound/outbox/dispatch-log.json';
@@ -279,12 +281,27 @@ async function syncFunnelMetrics() {
   }
 }
 
+/* --- SEO Optimizer: runs automatically every hour --- */
+async function runSeoOptimizer() {
+  try {
+    log('Running automatic SEO optimizer...');
+    const out = execSync('node tools/seo/seo-optimizer.mjs', { encoding: 'utf8', stdio: 'pipe' });
+    const trimmed = out.trim();
+    if (trimmed) log(trimmed);
+  } catch (e) {
+    log(`✗ SEO optimizer error: ${e.message}`);
+    if (e.stdout) log(e.stdout.trim());
+    if (e.stderr) log(e.stderr.trim());
+  }
+}
+
 /* --- Daemon state --- */
 function loadState() {
   return readJson(STATE_FILE, {
     lastContentRun: 0,
     lastStrikeRun: 0,
     lastCheck: 0,
+    lastSeoRun: 0,
     lastFunnelSync: 0,
     runs: 0,
     restarts: 0,
@@ -310,6 +327,7 @@ async function main() {
   log('=== CLAUSERY AUTOMATION DAEMON STARTED ===');
   log(`Restart #${state.restarts}`);
   log(`Due-touch check: every ${CHECK_INTERVAL_MS / 60000} min`);
+  log(`SEO optimization: every ${SEO_INTERVAL_MS / 60000} min`);
   log(`Content generation: every ${CONTENT_INTERVAL_MS / 3600000} h`);
   log(`Strike trigger: every ${STRIKE_INTERVAL_MS / 3600000} h`);
   log(`Funnel sync: every ${FUNNEL_SYNC_INTERVAL_MS / 60000} min`);
@@ -320,7 +338,9 @@ async function main() {
   state.runs++;
   await checkDueTouches();
   await syncFunnelMetrics();
+  await runSeoOptimizer();
   state.lastCheck = now;
+  state.lastSeoRun = now;
   state.lastFunnelSync = now;
   saveState(state);
 
@@ -334,6 +354,12 @@ async function main() {
       if (n - state.lastCheck >= CHECK_INTERVAL_MS) {
         await checkDueTouches();
         state.lastCheck = n;
+      }
+
+      // SEO optimization — every SEO_INTERVAL_MS (1 hour)
+      if (n - state.lastSeoRun >= SEO_INTERVAL_MS) {
+        await runSeoOptimizer();
+        state.lastSeoRun = n;
       }
 
       // Funnel sync — every FUNNEL_SYNC_INTERVAL_MS
