@@ -144,52 +144,52 @@
   "hash": "01c46ab8790a69e2"
  },
  "compare/": {
-  "date": "2026-11-23",
-  "hash": "2b61321d0b64d327"
+  "date": "2026-12-12",
+  "hash": "860c6eb16c0fab85"
  },
  "compare/bonsai-alternative.html": {
-  "date": "2026-11-23",
-  "hash": "d2977556f902d0b6"
+  "date": "2026-12-12",
+  "hash": "31776871893db13e"
  },
  "compare/clio-draft-alternative.html": {
-  "date": "2026-11-23",
-  "hash": "366606d7fb3e74fe"
+  "date": "2026-12-12",
+  "hash": "e869bebfc550032a"
  },
  "compare/docassemble-alternative.html": {
-  "date": "2026-11-23",
-  "hash": "ddd89584ba387f50"
+  "date": "2026-12-12",
+  "hash": "04b7d1aa7d9d853b"
  },
  "compare/dubsado-alternative.html": {
-  "date": "2026-11-23",
-  "hash": "9d431712e3aeb132"
+  "date": "2026-12-12",
+  "hash": "c8452eff15129390"
  },
  "compare/eforms-alternative.html": {
-  "date": "2026-11-23",
-  "hash": "ad3971d460e9a26e"
+  "date": "2026-12-12",
+  "hash": "4b92970ec211a812"
  },
  "compare/gavel-alternative.html": {
-  "date": "2026-11-23",
-  "hash": "9c72bd41e5121243"
+  "date": "2026-12-12",
+  "hash": "6b9ca65b3ea5f92a"
  },
  "compare/honeybook-alternative.html": {
-  "date": "2026-11-23",
-  "hash": "5b81cf31a7d597a0"
+  "date": "2026-12-12",
+  "hash": "192276b4086387fb"
  },
  "compare/hotdocs-alternative.html": {
-  "date": "2026-11-23",
-  "hash": "fd1c420b60301c7b"
+  "date": "2026-12-12",
+  "hash": "689b0a6ad5522a29"
  },
  "compare/lawdepot-alternative.html": {
-  "date": "2026-11-23",
-  "hash": "835e212d1e504e40"
+  "date": "2026-12-12",
+  "hash": "d878992cf5263599"
  },
  "compare/pandadoc-alternative.html": {
-  "date": "2026-11-23",
-  "hash": "d28cf36e6cf0846c"
+  "date": "2026-12-12",
+  "hash": "dbf5a1b7be202fb8"
  },
  "compare/rocket-lawyer-alternative.html": {
-  "date": "2026-11-23",
-  "hash": "d2b8f8f0a42fd2e2"
+  "date": "2026-12-12",
+  "hash": "0a080ccb5c2b46ab"
  },
  "contact/": {
   "date": "2026-11-23",
@@ -272,8 +272,8 @@
   "hash": "51848871642c1aca"
  },
  "free-tools/": {
-  "date": "2026-12-05",
-  "hash": "9df862d7c71bf1ba"
+  "date": "2026-12-12",
+  "hash": "bf8bc1a7d00095d8"
  },
  "free-tools/amount-in-words.html": {
   "date": "2026-12-05",
@@ -284,12 +284,12 @@
   "hash": "de2f4b1a7b0cc94a"
  },
  "free-tools/freelance-rate.html": {
-  "date": "2026-11-23",
-  "hash": "26a256cbab6bdadd"
+  "date": "2026-12-12",
+  "hash": "8f4b3ecafbc6d4ab"
  },
  "free-tools/invoice-due-date.html": {
-  "date": "2026-11-23",
-  "hash": "d980b2866901dba6"
+  "date": "2026-12-12",
+  "hash": "93957cfe388ee11d"
  },
  "free-tools/late-payment-interest.html": {
   "date": "2026-12-05",
@@ -300,16 +300,16 @@
   "hash": "4d3032a0acd5d772"
  },
  "free-tools/prorated-rent.html": {
-  "date": "2026-11-23",
-  "hash": "51014efcf2506d80"
+  "date": "2026-12-12",
+  "hash": "0c3fcaeab411959d"
  },
  "free-tools/sales-commission.html": {
-  "date": "2026-11-23",
-  "hash": "30f05b1474b3affc"
+  "date": "2026-12-12",
+  "hash": "449a1bc82c4c80d8"
  },
  "free-tools/template-checker.html": {
-  "date": "2026-12-05",
-  "hash": "c41c9ce8cf11fa3a"
+  "date": "2026-12-12",
+  "hash": "c87e773d4f013181"
  },
  "guides/": {
   "date": "2026-11-23",
@@ -584,8 +584,8 @@
   "hash": "4cfd0cac8a88e2e7"
  },
  "invoice-templates/": {
-  "date": "2026-11-30",
-  "hash": "a930f2b46d5ae73f"
+  "date": "2026-12-12",
+  "hash": "789f1e8d92222f79"
  },
  "invoice-templates/australia-tax-invoice.html": {
   "date": "2026-11-23",
@@ -841,7 +841,7 @@
  },
  "templates/": {
   "date": "2026-12-12",
-  "hash": "a91311b607027e60"
+  "hash": "8377cbe4c5345d24"
  },
  "templates/bill-of-sale-template.html": {
   "date": "2026-11-23",
@@ -1092,8 +1092,8 @@
   "hash": "b2449a92fff7a07d"
  },
  "templates/invoice.html": {
-  "date": "2026-12-05",
-  "hash": "6ba1361b47e74219"
+  "date": "2026-12-12",
+  "hash": "871cfb93e1b5ca99"
  },
  "templates/job-description-template.html": {
   "date": "2026-11-23",

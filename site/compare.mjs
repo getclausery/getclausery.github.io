@@ -193,10 +193,10 @@ ${GROUPS.map(([g, label]) => `  <h2 class="mt-2">${esc(label)}</h2>
   <p>Before you compare tools, decide what wording the document itself needs. Each hub below walks through the clauses, step-by-step how-to and FAQ for one common template:</p>
   <ul>
     <li><a href="${rel}templates/invoice.html">Invoice template</a> — <a href="${rel}templates/invoice.html" class="small muted">what to include</a></li>
-    <li><a href="${rel}templates/independent-contractor-agreement.html">Independent contractor agreement</a> — <a href="${rel}templates/independent-contractor-template.html" class="small muted">what to include</a></li>
-    <li><a href="${rel}templates/mutual-nda.html">Mutual NDA</a> — <a href="${rel}templates/mutual-nda-template.html" class="small muted">what to include</a></li>
-    <li><a href="${rel}templates/offer-letter.html">Offer letter</a> — <a href="${rel}templates/offer-letter-template.html" class="small muted">what to include</a></li>
-    <li><a href="${rel}templates/residential-lease-agreement.html">Residential lease agreement</a> — <a href="${rel}templates/residential-lease-agreement-template.html" class="small muted">what to include</a></li>
+    <li><a href="${rel}templates/independent-contractor-agreement.html">Independent contractor agreement</a> — <a href="${rel}templates/independent-contractor.html" class="small muted">what to include</a></li>
+    <li><a href="${rel}templates/mutual-nda.html">Mutual NDA</a> — <a href="${rel}templates/mutual-nda.html" class="small muted">what to include</a></li>
+    <li><a href="${rel}templates/offer-letter.html">Offer letter</a> — <a href="${rel}templates/offer-letter.html" class="small muted">what to include</a></li>
+    <li><a href="${rel}templates/residential-lease-agreement.html">Residential lease agreement</a> — <a href="${rel}templates/residential-lease-agreement.html" class="small muted">what to include</a></li>
   </ul>
   <p class="small muted"><a href="${rel}templates/">Browse the full library</a> — 87 free Word templates, every download page links to its what-to-include guide.</p>
   <!--nav--><div class="feature mt-2"><h2>Test one small document first</h2><p>Use fictional details, compare the downloaded Word output, then check every handoff that remains outside drafting. No account is required to try Clausery's library templates.</p><p><a class="btn btn-primary" href="${rel}app/">Open Clausery</a> <a class="btn" href="${rel}templates/">Free Word templates</a></p></div><!--/nav-->
@@ -239,10 +239,10 @@ ${moveSteps(c, rel)}
   <p>Every library template is a free Word download with a guide to what belongs in it:</p>
   <ul>
     <li><a href="${rel}templates/invoice.html">Invoice template</a> — <a href="${rel}templates/invoice.html" class="small muted">what to include</a></li>
-    <li><a href="${rel}templates/independent-contractor-agreement.html">Independent contractor agreement</a> — <a href="${rel}templates/independent-contractor-template.html" class="small muted">what to include</a></li>
-    <li><a href="${rel}templates/mutual-nda.html">Mutual NDA</a> — <a href="${rel}templates/mutual-nda-template.html" class="small muted">what to include</a></li>
-    <li><a href="${rel}templates/offer-letter.html">Offer letter</a> — <a href="${rel}templates/offer-letter-template.html" class="small muted">what to include</a></li>
-    <li><a href="${rel}templates/residential-lease-agreement.html">Residential lease agreement</a> — <a href="${rel}templates/residential-lease-agreement-template.html" class="small muted">what to include</a></li>
+    <li><a href="${rel}templates/independent-contractor-agreement.html">Independent contractor agreement</a> — <a href="${rel}templates/independent-contractor.html" class="small muted">what to include</a></li>
+    <li><a href="${rel}templates/mutual-nda.html">Mutual NDA</a> — <a href="${rel}templates/mutual-nda.html" class="small muted">what to include</a></li>
+    <li><a href="${rel}templates/offer-letter.html">Offer letter</a> — <a href="${rel}templates/offer-letter.html" class="small muted">what to include</a></li>
+    <li><a href="${rel}templates/residential-lease-agreement.html">Residential lease agreement</a> — <a href="${rel}templates/residential-lease-agreement.html" class="small muted">what to include</a></li>
   </ul>
   <p class="small muted"><a href="${rel}templates/">Browse the full template library</a> — 87 free Word templates covering invoices, contracts, NDAs, HR letters and landlord forms.</p>
   <h2 class="mt-25">Questions</h2>
