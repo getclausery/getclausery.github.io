@@ -102,7 +102,7 @@ async function fixCanonicals() {
     if (!m) continue;
     const base = m[1];
     const mainSlug = HUB_TO_MAIN[base] || base;
-    const expectedCanonical = `${SITE}templates/${mainSlug}.html`;
+    const expectedCanonical = `${SITE}/templates/${mainSlug}.html`;
 
     const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)"/);
     const currentCanonical = canonicalMatch ? canonicalMatch[1] : null;
