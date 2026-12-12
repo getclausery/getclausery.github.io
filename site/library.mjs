@@ -712,7 +712,7 @@ export const pages = [
     path: 'templates/', ogImage: 'assets/og/marketing.png', title: 'Free Editable Word Templates | Docx (No Signup)',
     description: `${LIB.length} free Word templates you can fill in online and download as printable PDF or editable .docx — invoices, quotes, receipts, NDAs, contracts, employment letters, lease agreements and landlord forms. No account, no card, nothing uploaded.`,
     extraHead: crumbsLd([['Home', ''], ['Templates', 'templates/']]) + faqLd([
-      ['Are these Word templates really free?', 'Yes. Every template here is free to fill in online and download as an editable Word .docx or printable PDF, with no account, no sign-up and nothing uploaded. You can also download a .zip of all 87 templates at once.'],
+      ['Are these Word templates really free?', 'Yes. Every template here is free to fill in online and download as an editable Word .docx or printable PDF, with no account, no sign-up and nothing uploaded.'],
       ['Can I edit the templates in Word?', 'Yes. Every template downloads as a standard .docx file you can edit in Microsoft Word, Google Docs, LibreOffice or Pages. Answers you fill in online are merged into the Word document so paragraphs, dates and signature blocks are already in place.'],
       ['Do I need to sign up or give my email?', 'No. Clausery does not ask for an email address, password or credit card to download or fill in a template. Everything runs in your browser and documents save to your own device.'],
       ['Are these templates legal / can I sign them?', 'The templates are standard, editor-reviewed drafts covering the clauses most small businesses and freelancers use. They are not legal advice \u2014 have them reviewed by a lawyer for your jurisdiction before signing if the stakes are high.'],
@@ -737,7 +737,7 @@ export const pages = [
     <input id="tpl-q" type="search" placeholder="Try lease, NDA, invoice, freelance…" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" enterkeyhint="search" aria-describedby="tpl-q-count" aria-controls="tpl-groups">
     <p class="small muted" role="status" aria-live="polite" id="tpl-q-count" data-filter-count></p>
   </div>
-  <p style="margin-top:1.25rem"><a class="btn" href="${rel}samples/${PACK_FILE}" download>Download all ${LIB.length} templates</a> <span class="small muted">One .zip file (${packSize()}), in a folder per category.</span></p>
+  <p style="margin-top:1.25rem"><a class="btn btn-primary" href="${rel}app/#/start/invoice">Start building documents free <span class="arr">→</span></a> <span class="small muted">Fill in online, download finished Word docs — no account, nothing uploaded.</span></p>
   <p class="mt-1">Billing a client? <a href="${rel}invoice-templates/">Choose an invoice by billing task, trade or country</a>, or start with a <a href="${rel}templates/quote.html">price quote</a> and confirm payment with a <a href="${rel}templates/payment-receipt.html">receipt</a>. Looking for an NDA? <a href="${rel}nda-templates/">Compare the ${NDA_SLUGS.length} NDA templates</a>.</p>
   <p>Or start from the team you are in: <a href="${rel}for/law-firms.html">law firms</a>, <a href="${rel}for/hr-teams.html">HR teams</a>, <a href="${rel}for/freelancers.html">freelancers</a>, <a href="${rel}for/consultants.html">consultants</a> and <a href="${rel}for/landlords.html">landlords</a>. Each page lists the templates that team uses most. <a href="${rel}for/">Compare all the teams →</a></p>
   <p class="small muted">Every template below has a free what-to-include guide explaining the clauses, how to fill it in step by step, and common questions — look for the "what to include" link on each download page.</p>
@@ -756,7 +756,7 @@ ${CATEGORY_ORDER.map(([c, label]) => `  <section class="filter-group" aria-label
   <p class="mt-25">Paying for <a href="${rel}compare/lawdepot-alternative.html">LawDepot</a>, <a href="${rel}compare/rocket-lawyer-alternative.html">Rocket Lawyer</a> or <a href="${rel}compare/eforms-alternative.html">eForms</a>? See <a href="${rel}compare/">how they compare with Clausery</a>, including prices and free trials.</p>
   <h2 class="mt-25">Common questions</h2>
   ${faqHtml([
-    ['Are these Word templates really free?', `Yes. Every template here is free to fill in online and download as an editable Word .docx or printable PDF, with no account, no sign-up and nothing uploaded. You can also download a .zip of all ${LIB.length} templates at once.`],
+    ['Are these Word templates really free?', `Yes. Every template here is free to fill in online and download as an editable Word .docx or printable PDF, with no account, no sign-up and nothing uploaded.`],
     ['Can I edit the templates in Word?', 'Yes. Every template downloads as a standard .docx file you can edit in Microsoft Word, Google Docs, LibreOffice or Pages. Answers you fill in online are merged into the Word document so paragraphs, dates and signature blocks are already in place.'],
     ['Do I need to sign up or give my email?', 'No. Clausery does not ask for an email address, password or credit card to download or fill in a template. Everything runs in your browser and documents save to your own device.'],
     ['Are these templates legal / can I sign them?', 'The templates are standard, editor-reviewed drafts covering the clauses most small businesses and freelancers use. They are not legal advice \u2014 have them reviewed by a lawyer for your jurisdiction before signing if the stakes are high.'],
@@ -893,7 +893,7 @@ ${hubCta(rel, 'app/#/start/invoice', 'Make an invoice, free')}
   ` : ''}${reuseFor(t.slug) ? `<p class="small"><strong>Remembers you:</strong> ${esc(reuseFor(t.slug))}</p>
   ` : ''}<p class="small muted">Free, with unlimited documents and no sign-up. Your answers stay in your browser. <strong>Who it is for:</strong> ${esc(t.who)}</p>
   <p class="small muted">Reviewed by <a href="${rel}about/#editors">Clausery editors</a> · Updated <time datetime="${LASTMOD}">${LASTMOD_LONG}</time> · Word (.docx) · Free to use and adapt</p>
-  <!--nav--><p class="small muted">Need more than one? <a href="${rel}samples/${PACK_FILE}" download>Download all ${LIB.length} templates</a> as one .zip file.</p><!--/nav-->
+  
 
   <div class="tpl-overview">
     <div>
