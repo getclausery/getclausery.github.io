@@ -49,19 +49,19 @@ function buildQueries() {
 
   // One query per domain
   for (const domain of domains) {
-    console.log(`gmail.list_messages({ q: "from:${domain}" })`);
+    console.log('gmail.list_messages({ q: "from:' + domain + '" })');
   }
 
   // Also individual queries for high-value prospects
   for (const p of unreplied.slice(0, 10)) {
-    console.log(`gmail.list_messages({ q: "from:${p.email}" })`);
+    console.log('gmail.list_messages({ q: "from:' + p.email + '" })');
   }
 
   if (unreplied.length === 0) {
     console.log('No unreplied prospects found.');
   } else {
     console.log('');
-    console.log(`=== ${unreplied.length} prospect(s) awaiting response ===');
+    console.log('=== ' + unreplied.length + ' prospect(s) awaiting response ===');
     console.log('');
     console.log('After running the searches:');
     console.log('  1. Save results to tools/gmail/replies.json');
@@ -113,15 +113,15 @@ function processReplies(messageResults) {
     if (isUnsubscribe) {
       prospect.status = 'unsubscribed';
       unsubscribedCount++;
-      console.log(`📪 ${prospectEmail} — UNSUBSCRIBED`);
+      console.log('📪 ' + prospectEmail + ' — UNSUBSCRIBED');
     } else if (isInterested) {
       prospect.status = 'interested';
       interestedCount++;
-      console.log(`✅ ${prospectEmail} — INTERESTED`);
+      console.log('✅ ' + prospectEmail + ' — INTERESTED');
     } else {
       prospect.status = 'replied';
       repliedCount++;
-      console.log(`📬 ${prospectEmail} — REPLIED`);
+      console.log('📬 ' + prospectEmail + ' — REPLIED');
     }
   }
 
@@ -137,7 +137,7 @@ function processReplies(messageResults) {
   writeJson(METRICS_FILE, metrics);
 
   console.log('');
-  console.log(`=== RESULT: ${repliedCount} replied, ${interestedCount} interested, ${unsubscribedCount} unsubscribed ===');
+  console.log('=== RESULT: ' + repliedCount + ' replied, ' + interestedCount + ' interested, ' + unsubscribedCount + ' unsubscribed ===');
   console.log('Prospects updated. Funnel event outbound_reply recorded.');
 }
 
