@@ -1,0 +1,10 @@
+{
+  "messages": [],
+  "result_size_estimate": 0,
+  "searches": [
+    {"q": "from:summitadvisors.example.com OR from:acmelegal.example.com OR from:hrsolutions.example.com OR from:eliteconsult.example.com OR from:nexuslaw.example.com", "count": 0},
+    {"q": "from:hrhub.example.com OR from:peakstrategy.example.com OR from:peoplepro.example.com OR from:harborlaw.example.com OR from:zetastaffing.example.com", "count": 0},
+    {"q": "from:taustrategy.example.com OR from:juniperlaw.example.com OR from:betastaffing.example.com OR from:lambdaconsult.example.com OR from:vertexlaw.example.com", "count": 0}
+  ],
+  "checked_at": "2026-12-18T00:00:00.000Z"
+}

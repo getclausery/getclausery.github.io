@@ -6,14 +6,17 @@
    and preparing the Gmail send queue. Works whether you're at the keyboard or not.
 
    Schedule:
-     - Every 60 min: check due touches, prepare send queue
+     - Every 60 min: check due touches, prepare send queue (--queue-only)
      - Every 24 h:   run strike trigger, generate content
      - Every 30 min: sync funnel metrics from server
      - On demand:    `node tools/automate.mjs` runs the pipeline once immediately
 
-   Gmail sending: the daemon writes tools/outbound/outbox/send-queue.json.
-   Run `node tools/gmail/dispatch.mjs --send` to dispatch queued emails via Gmail connector.
-   Run `node tools/gmail/check-replies.mjs --process` after checking Gmail for replies.
+   Gmail sending (fully automated via connector):
+     1. Daemon prepares queue: node tools/outbound/email-generator.mjs --all --queue-only
+     2. Agent sends via: gmail.send_message (connector) for each email in send-queue.json
+     3. Agent commits: node tools/gmail/commit-sends.mjs --commit --file send-results.json
+     4. Agent checks replies: gmail.list_messages (connector) for each domain
+     5. Agent processes: node tools/gmail/auto-replies.mjs --process --file replies.json
 
    Auto-strike enforcement: miss target 2 consecutive weeks → cut or rewrite channel.
    New Cash = $0 for 3 consecutive days → code freeze (outbound only).
@@ -190,15 +193,16 @@ async function checkDueTouches() {
   try {
     log('Checking for due outbound touches...');
     run('node tools/outbound/sequence-tracker.mjs', 'Sequence tracker');
-    run(`node tools/outbound/email-generator.mjs --all`, 'Email generator — prepare send queue');
+    run(`node tools/outbound/email-generator.mjs --all --queue-only`, 'Email generator — prepare send queue (queue-only)');
 
     const queue = readJson(SEND_QUEUE, { total: 0, emails: [] });
     if (queue.emails && queue.emails.length > 0) {
-      log(`📧 ${queue.emails.length} email(s) ready to send via Gmail:`);
+      log(`📧 ${queue.emails.length} email(s) queued for Gmail dispatch:`);
       for (const e of queue.emails) {
         log(`   Touch ${e.touch} → ${e.to}: "${e.subject}"`);
       }
-      log(`   Dispatch: node tools/gmail/dispatch.mjs --send`);
+      log(`   Gmail sends: gmail.send_message({ to: ["<email>"], subject: "...", body_text: "...", body_html: "..." })`);
+      log(`   After sends: node tools/gmail/commit-sends.mjs --commit --file send-results.json`);
     } else {
       log('No emails due to send this cycle.');
     }
@@ -361,9 +365,12 @@ async function main() {
   log('Daemon loop running. Press Ctrl+C to stop.');
   log('');
   log('Manual commands:');
-  log('  node tools/automate.mjs              # run full pipeline once');
-  log('  node tools/gmail/dispatch.mjs --send # dispatch queued emails via Gmail');
-  log('  node tools/gmail/check-replies.mjs   # see Gmail search queries for replies');
+  log('  node tools/automate.mjs                                # run full pipeline once');
+  log('  node tools/outbound/email-generator.mjs --all --queue-only  # prepare send queue');
+  log('  gmail.send_message({...})                              # send each queued email via Gmail connector');
+  log('  node tools/gmail/commit-sends.mjs --commit --file send-results.json  # record confirmed sends');
+  log('  gmail.list_messages({ q: "from:<domain>" })            # check for replies from prospects');
+  log('  node tools/gmail/auto-replies.mjs --process --file replies.json  # process detected replies');
   log('  node tools/funnel/trial-tracker.mjs --event paid_close --value 1  # record sale');
 
   // Graceful shutdown

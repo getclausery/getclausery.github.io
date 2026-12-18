@@ -1,12 +1,14 @@
 /* Clausery <https://getclausery.github.io> — (C) 2026 Clausery. AGPL-3.0-or-later WITH Clausery-Trademark-Exception.
-   Auto-dispatch: reads tools/outbound/outbox/send-queue.json and sends each email via gmail.send_message connector.
-   Designed to be called by the agent (or daemon) for fully automated outbound — no manual steps required.
+   Auto-dispatch: reads tools/outbound/outbox/send-queue.json and prints each email
+   ready for Gmail dispatch. The agent calls gmail.send_message (connector) for each email.
+   After all sends are confirmed, run: node tools/gmail/commit-sends.mjs --commit --file send-results.json
 
    Usage:
      node tools/gmail/auto-dispatch.mjs          # list emails ready to send (dry-run)
-     node tools/gmail/auto-dispatch.mjs --send   # send all queued emails via Gmail connector
+     node tools/gmail/auto-dispatch.mjs --send   # list emails + show gmail.send_message calls
 
-   After sending, updates prospect status in tools/outbound/prospects.json and records in sent-log.json.
+   After sending via gmail.send_message, record results:
+     node tools/gmail/commit-sends.mjs --commit --file send-results.json
 */
 
 /* --- Config --- */

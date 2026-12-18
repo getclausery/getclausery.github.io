@@ -5,10 +5,11 @@
      --prospect <id>     Generate for one prospect
      --segment <id>      Generate for one segment
      --dry-run           Don't write anything, just print what would be sent
+     --queue-only        Write send-queue.json + outbox files, but do NOT update prospects.json or sent-log.json (prospects are marked as sent only after Gmail dispatch confirms)
    Output:
      tools/outbound/outbox/<prospect-id>/touch-<n>.txt   (human-readable copy)
-     tools/outbound/outbox/sent-log.json                  (sent history)
      tools/outbound/outbox/send-queue.json                (machine-readable queue for Gmail dispatch)
+     tools/outbound/outbox/sent-log.json                  (sent history — written only by commit-sends.mjs after Gmail confirms)
 */
 
 /* --- Config --- */
@@ -104,6 +105,7 @@ function nextTouch(prospect, cadence) {
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run');
+  const queueOnly = args.includes('--queue-only');
   const prospectId = args.find((a) => a.startsWith('--prospect='))?.split('=')[1];
   const segmentId = args.find((a) => a.startsWith('--segment='))?.split('=')[1];
   const all = args.includes('--all');
@@ -174,18 +176,32 @@ async function main() {
 
     if (dryRun) {
       console.log(`[DRY-RUN] Would send touch ${touch.touch} to ${p.email}: "${filled.subject}"`);
-    } else {
+    } else if (!queueOnly) {
       log.sent.push(logEntry);
       p.last_touch = today();
       p.touch_count += 1;
       p.status = 'contacted';
       if (touch.touch >= 6) p.status = 'cadence-complete';
       console.log(`Prepared touch ${touch.touch} → ${p.email}: "${filled.subject}"`);
+    } else {
+      console.log(`Queued touch ${touch.touch} → ${p.email}: "${filled.subject}"`);
     }
     sent++;
   }
 
-  if (!dryRun) {
+  if (queueOnly) {
+    // Write send-queue.json and outbox files, but do NOT update prospects.json or sent-log.json.
+    // Prospects are marked as sent only after Gmail dispatch confirms via commit-sends.mjs.
+    writeJson(SEND_QUEUE, {
+      generated_at: new Date().toISOString(),
+      total: queue.length,
+      emails: queue
+    });
+    console.log(`\nQueued ${sent} email(s) for Gmail dispatch. Daily quota: ${MAX_DAILY - sent} remaining.`);
+    console.log(`Send queue: ${SEND_QUEUE}`);
+    console.log(`Outbox: ${OUTBOX_DIR}/`);
+    console.log('\nNext: send via Gmail (gmail.send_message), then run: node tools/gmail/commit-sends.mjs --commit');
+  } else if (!dryRun) {
     writeJson(SENT_LOG, log);
     writeJson(PROSPECTS_FILE, data);
     writeJson(SEND_QUEUE, {
